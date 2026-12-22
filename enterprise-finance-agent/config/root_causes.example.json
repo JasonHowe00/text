@@ -1,0 +1,38 @@
+[
+  {
+    "code": "duplicate_posting",
+    "label": "Duplicate posting",
+    "description": "The same economic event is recorded more than once.",
+    "triggers": ["duplicate_record"]
+  },
+  {
+    "code": "classification_error",
+    "label": "Classification error",
+    "description": "An event is recorded under the wrong dimension or account.",
+    "triggers": ["segment_drift", "amount_mismatch"]
+  },
+  {
+    "code": "timing_difference",
+    "label": "Timing difference",
+    "description": "The same event is recognized in different periods across sources.",
+    "triggers": ["period_shift"]
+  },
+  {
+    "code": "invoice_contract_mismatch",
+    "label": "Invoice-contract mismatch",
+    "description": "Invoiced amounts differ from the contract-defined consideration.",
+    "triggers": ["amount_mismatch", "contract_mismatch"]
+  },
+  {
+    "code": "missing_incomplete_source",
+    "label": "Missing or incomplete source",
+    "description": "An expected source record or supporting document is absent.",
+    "triggers": ["missing_source"]
+  },
+  {
+    "code": "revenue_overstatement",
+    "label": "Revenue overstatement",
+    "description": "Reported revenue exceeds substantiated recognized and collected amounts.",
+    "triggers": ["reported_exceeds_substantiated"]
+  }
+]

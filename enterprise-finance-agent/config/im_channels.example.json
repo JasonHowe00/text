@@ -1,0 +1,11 @@
+{
+  "file": {
+    "enabled": true,
+    "path_template": "artifacts/verify-eastfin/run-20261221/im/alerts.jsonl"
+  },
+  "webhook": {
+    "enabled": false,
+    "url": "",
+    "timeout_seconds": 30
+  }
+}

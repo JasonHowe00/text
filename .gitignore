@@ -1,0 +1,16 @@
+.tools/
+.data/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.sqlite
+*.sqlite3
+*.zip
+*.html
+*.json
+!pyproject.toml
+!src/**/*.json
+!tests/**/*.json
+!enterprise-finance-agent/config/**/*.json
+enterprise-finance-agent/artifacts/
+enterprise-finance-agent/.verification-data/

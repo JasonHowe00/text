@@ -1,0 +1,19 @@
+[
+  {
+    "metric_id": "revenue",
+    "name": "Revenue",
+    "description": "Recognized revenue from contracts with customers before adjustments.",
+    "unit": "CNY",
+    "primary_formula": "expected_revenue_plus_adjustments",
+    "dimensions": ["entity", "period", "segment"],
+    "source_mappings": {
+      "erp_general_ledger": "amount",
+      "management_report": "amount",
+      "invoicing": "amount",
+      "contracts": "amount",
+      "bank_statements": "amount"
+    },
+    "version": "1.0",
+    "formula_version": "2026.12.1"
+  }
+]

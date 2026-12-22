@@ -1,0 +1,89 @@
+[
+  {
+    "rule_id": "rev_mgmt_vs_gl",
+    "name": "Management report revenue matches GL",
+    "rule_type": "pairwise",
+    "source_a": "management_report",
+    "source_b": "erp_general_ledger",
+    "key_fields": ["entity", "period", "segment"],
+    "amount_field": "amount",
+    "tolerance": "0.01",
+    "materiality_threshold": "100000",
+    "severity": "high",
+    "enabled": true
+  },
+  {
+    "rule_id": "rev_gl_vs_invoice",
+    "name": "GL revenue equals invoiced revenue",
+    "rule_type": "pairwise",
+    "source_a": "erp_general_ledger",
+    "source_b": "invoicing",
+    "key_fields": ["entity", "period", "segment"],
+    "amount_field": "amount",
+    "tolerance": "0.01",
+    "materiality_threshold": "100000",
+    "severity": "high",
+    "enabled": true
+  },
+  {
+    "rule_id": "rev_invoice_vs_contract",
+    "name": "Invoiced revenue equals contract consideration",
+    "rule_type": "pairwise",
+    "source_a": "invoicing",
+    "source_b": "contracts",
+    "key_fields": ["entity", "period", "segment"],
+    "amount_field": "amount",
+    "tolerance": "0.01",
+    "materiality_threshold": "100000",
+    "severity": "high",
+    "enabled": true
+  },
+  {
+    "rule_id": "rev_gl_vs_bank",
+    "name": "GL revenue is supported by bank receipts",
+    "rule_type": "pairwise",
+    "source_a": "erp_general_ledger",
+    "source_b": "bank_statements",
+    "key_fields": ["entity", "period", "segment"],
+    "amount_field": "amount",
+    "tolerance": "0.01",
+    "materiality_threshold": "100000",
+    "severity": "high",
+    "enabled": true
+  },
+  {
+    "rule_id": "gl_duplicate_posting",
+    "name": "Duplicate GL posting",
+    "rule_type": "duplicate",
+    "source": "erp_general_ledger",
+    "key_fields": ["entity", "period", "segment", "document_id"],
+    "materiality_threshold": "0.01",
+    "severity": "high",
+    "enabled": true
+  },
+  {
+    "rule_id": "revenue_report_threshold",
+    "name": "Management report revenue threshold review",
+    "rule_type": "policy_threshold",
+    "source": "management_report",
+    "key_fields": ["entity", "period"],
+    "threshold": "5000000000",
+    "materiality_threshold": "0.01",
+    "severity": "medium",
+    "enabled": true
+  },
+  {
+    "rule_id": "rev_invoice_vs_contract",
+    "name": "Invoiced revenue matches contract consideration",
+    "rule_type": "pairwise",
+    "source_a": "invoicing",
+    "source_b": "contracts",
+    "key_fields": ["entity", "period", "segment"],
+    "amount_field": "amount",
+    "tolerance": "0.01",
+    "materiality_threshold": "100000",
+    "severity": "high",
+    "enabled": true
+  }
+]
+

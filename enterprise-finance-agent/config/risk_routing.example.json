@@ -1,0 +1,16 @@
+{
+  "default": {
+    "im_alert_risk": 0.8,
+    "active_case_risk": 0.5,
+    "background_review_risk": 0.3,
+    "require_materiality": true
+  },
+  "by_metric": {
+    "revenue": {
+      "im_alert_risk": 0.8,
+      "active_case_risk": 0.5,
+      "background_review_risk": 0.3,
+      "require_materiality": true
+    }
+  }
+}
