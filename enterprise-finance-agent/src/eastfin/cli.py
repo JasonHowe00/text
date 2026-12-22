@@ -171,9 +171,68 @@ def _replay(args):
     payload["run"]["deterministic_replay"] = matches
     status = _emit(payload, args.out)
     return status if matches else 2
-def _benchmark(args): return 1
-def _case_flow(args): return 1
-def _harden(args): return 1
+def _benchmark(args):
+    try:
+        payload = _benchmark_payload(args)
+    except BaseException as exc:
+        response = {"status": "error", "error_type": type(exc).__name__, "error": str(exc), "benchmark": "failed"}
+        _emit(response, getattr(args, "out", ""))
+        return 1
+    return _emit(payload, getattr(args, "out", ""))
+def _benchmark_payload(args):
+    payload = run_demo(
+        seed=args.seed,
+        data_dir=args.data_dir or None,
+        keep_data=args.keep_data,
+        reasoning=False,
+    )
+    payload["benchmark"] = evaluate_benchmark(payload)
+    return payload
+def _case_flow(args):
+    try:
+        payload = _case_flow_payload(args)
+    except BaseException as exc:
+        response = {"status": "error", "error_type": type(exc).__name__, "error": str(exc), "case_flow": "failed"}
+        _emit(response, getattr(args, "out", ""))
+        return 1
+    return _emit(payload, getattr(args, "out", ""))
+def _case_flow_payload(args):
+    return run_demo(
+        seed=args.seed,
+        data_dir=args.data_dir or None,
+        keep_data=args.keep_data,
+        case_flow=True,
+        case_entity=args.entity or None,
+        case_period=args.period or None,
+        case_segment=args.segment or None,
+    )
+def _harden(args):
+    try:
+        payload = _harden_payload(args)
+    except BaseException as exc:
+        response = {"status": "error", "error_type": type(exc).__name__, "error": str(exc), "harden": "failed"}
+        _emit(response, getattr(args, "out", ""))
+        return 1
+    return _emit(payload, getattr(args, "out", ""))
+def _harden_payload(args):
+    return run_hardening(
+        seed=args.seed,
+        data_dir=args.data_dir or None,
+        keep_data=args.keep_data,
+        thresholds=_parse_thresholds(getattr(args, "thresholds", "")),
+        im_alerts_path=args.im_alerts or None,
+        risk_policy_path=args.risk_policy or None,
+        metric_config_path=args.metric_config or None,
+    )
+def _parse_thresholds(value):
+    if not value:
+        return DEFAULT_THRESHOLDS
+    parsed = []
+    for item in str(value).split(","):
+        item = item.strip()
+        if item:
+            parsed.append(float(item))
+    return tuple(parsed)
 def _case_gate(args):
     try:
         payload = _case_gate_payload(args)

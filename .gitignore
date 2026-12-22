@@ -12,5 +12,6 @@ __pycache__/
 !src/**/*.json
 !tests/**/*.json
 !enterprise-finance-agent/config/**/*.json
+!enterprise-finance-agent/langgraph.json
 enterprise-finance-agent/artifacts/
 enterprise-finance-agent/.verification-data/
