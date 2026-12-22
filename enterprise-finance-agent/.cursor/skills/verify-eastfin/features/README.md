@@ -53,3 +53,4 @@ Keep implementation details out of the map. Name only user paths, stable handles
 - [Semantic cache](./semantic-cache.md) covers normalized semantic keys, cold first run, all-hit second run, stats, and invalidation.
 - [LangSmith evaluation datasets](./langsmith-eval-datasets.md) covers offline JSON/JSONL/manifest generation with stable example IDs and expected answers.
 - [Fault-injection regression](./fault-injection-regression.md) covers one-shot failure injection and recovery across adapter, engine, audit, and interrupt seams.
+- [LangSmith deployment](./langsmith-deployment.md) covers attempting a real dataset/examples/project upload under the org boundary and reporting auth failures precisely.

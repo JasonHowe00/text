@@ -1,5 +1,6 @@
 import argparse
 import json
+import os
 from pathlib import Path
 from typing import Any
 from eastfin import __version__
@@ -92,6 +93,20 @@ def build_parser():
     fault_reg.add_argument("--retries", type=int, default=2)
     fault_reg.add_argument("--out", type=str, default="")
     fault_reg.set_defaults(handler=_fault_regression)
+    deploy = subparsers.add_parser("deploy-langsmith", help="Deploy the revenue verification agent to LangSmith")
+    deploy.add_argument("--seed", type=int, default=20261221)
+    deploy.add_argument("--data-dir", type=str, default="")
+    deploy.add_argument("--keep-data", action="store_true")
+    deploy.add_argument("--reasoning", action="store_true")
+    deploy.add_argument("--hitl", action="store_true")
+    deploy.add_argument("--dataset-name", type=str, default="eastfin-revenue-pilot")
+    deploy.add_argument("--org-id", type=str, default="d31ee2ba-9942-42a7-8adc-cd9ede84a306")
+    deploy.add_argument("--endpoint", type=str, default="")
+    deploy.add_argument("--api-key-env", type=str, default="LANGSMITH_API_KEY")
+    deploy.add_argument("--project-name", type=str, default="")
+    deploy.add_argument("--split", type=str, default="")
+    deploy.add_argument("--out", type=str, default="")
+    deploy.set_defaults(reasoning=True, hitl=True, handler=_deploy_langsmith)
     harden = subparsers.add_parser("harden", help="Run risk routing, IM alerts, calibration, and the gate")
     harden.add_argument("--seed", type=int, default=20261221)
     harden.add_argument("--data-dir", type=str, default="")
@@ -116,6 +131,7 @@ def main():
         "cache-run": _cache_run,
         "eval-dataset": _eval_dataset,
         "fault-regression": _fault_regression,
+        "deploy-langsmith": _deploy_langsmith,
     }
     return handlers[args.command](args)
 def _doctor(args):
@@ -350,6 +366,42 @@ def _fault_regression_payload(args):
         seed=args.seed,
         data_dir=getattr(args, "data_dir", ""),
         keep_data=getattr(args, "keep_data", False),
+    )
+def _deploy_langsmith(args):
+    try:
+        payload = _deploy_langsmith_payload(args)
+    except BaseException as exc:
+        response = {
+            "status": "error",
+            "attempted": True,
+            "error_type": type(exc).__name__,
+            "error": str(exc),
+            "org_id": getattr(args, "org_id", ""),
+            "dataset_name": getattr(args, "dataset_name", "eastfin-revenue-pilot"),
+            "endpoint": getattr(args, "endpoint", ""),
+            "project_name": getattr(args, "project_name", ""),
+            "split": getattr(args, "split", ""),
+            "seed": getattr(args, "seed", 20261221),
+        }
+        _emit(response, getattr(args, "out", ""))
+        return 1
+    return _emit(payload, getattr(args, "out", ""))
+def _deploy_langsmith_payload(args):
+    from eastfin.deployment.langsmith import LangSmithDeployer
+    deployer = LangSmithDeployer(
+        org_id=getattr(args, "org_id", "") or "d31ee2ba-9942-42a7-8adc-cd9ede84a306",
+        endpoint=getattr(args, "endpoint", "") or None,
+        api_key=os.environ.get(getattr(args, "api_key_env", "LANGSMITH_API_KEY")) or os.environ.get("LANGCHAIN_API_KEY") or None,
+    )
+    return deployer.deploy(
+        seed=getattr(args, "seed", 20261221),
+        data_dir=getattr(args, "data_dir", "") or None,
+        dataset_name=getattr(args, "dataset_name", "eastfin-revenue-pilot"),
+        keep_data=bool(getattr(args, "keep_data", False)),
+        project_name=getattr(args, "project_name", "") or None,
+        split=getattr(args, "split", "") or None,
+        include_reasoning=bool(getattr(args, "reasoning", True)),
+        include_hitl=bool(getattr(args, "hitl", True)),
     )
 def _case_summary(case, seed):
     return {"case_id": case.case_id, "metric": case.metric, "entity": case.entity, "period": case.period, "segment": case.segment, "status": case.status.value, "primary_root_cause": case.primary_root_cause, "contributing_causes": sorted(case.contributing_causes), "confidence_score": round(float(case.confidence_score), 4), "confidence_components": dict(case.confidence_components), "risk_score": round(float(case.risk_score), 4), "high_risk": case.high_risk, "seed": seed, "rules_version": "1.0", "mapping_version": "1.0", "strategy": "plan_and_solve_react_reflection"}
