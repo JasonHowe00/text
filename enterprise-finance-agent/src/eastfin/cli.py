@@ -357,7 +357,7 @@ def _case_cache_payload(case, payload):
     return {"case_id": case.case_id, "status": case.status.value, "primary_root_cause": case.primary_root_cause, "contributing_causes": sorted(case.contributing_causes), "confidence_score": round(float(case.confidence_score), 4), "confidence_components": dict(case.confidence_components), "risk_score": round(float(case.risk_score), 4), "high_risk": case.high_risk, "audit_integrity": payload["run"]["audit_integrity"], "replay_key": case.replay_key, "finding_ids": sorted(finding.finding_id for finding in case.findings), "finding_kinds": sorted({finding.kind for finding in case.findings}), "evidence_record_count": len(case.evidence_record_ids), "evidence_ids": sorted(case.evidence_record_ids)}
 def _emit(payload, out_path):
     if out_path:
-        Path(out_path).write_text(json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=True, default=str), encoding="utf-8")
+        write_json(payload, out_path)
         print(f"Wrote result to {out_path}")
     else:
         print(json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=True, default=str))

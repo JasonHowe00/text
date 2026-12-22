@@ -69,6 +69,17 @@ python .cursor\skills\verify-eastfin\helpers\control-eastfin.py benchmark --seed
 
 Expected observable result: per-class precision and recall of `1.0` for all six classes, overall `go_no_go: "go"`, and `audit_integrity: true`.
 
+Run the phase 4 journeys with the same helper. The feature map lists the full recipes and expected evidence; the entry commands are:
+```powershell
+python .cursor\skills\verify-eastfin\helpers\control-eastfin.py case-gate --seed 20261221 --data-dir <fresh-data-dir> --keep-data --case-id <case-id> --open
+python .cursor\skills\verify-eastfin\helpers\control-eastfin.py case-gate --seed 20261221 --data-dir <fresh-data-dir> --keep-data --case-id <case-id> --role reviewer --decision approve --reason "Evidence chain supports the conclusion"
+python .cursor\skills\verify-eastfin\helpers\control-eastfin.py cache-run --seed 20261221 --data-dir <fresh-data-dir> --keep-data --reasoning --cache-db <fresh-cache.sqlite> --out artifacts\verify-eastfin\cache\cache-first.json
+python .cursor\skills\verify-eastfin\helpers\control-eastfin.py cache-run --seed 20261221 --data-dir <fresh-data-dir> --keep-data --reasoning --cache-db <fresh-cache.sqlite> --out artifacts\verify-eastfin\cache\cache-second.json
+python .cursor\skills\verify-eastfin\helpers\control-eastfin.py eval-dataset --seed 20261221 --data-dir <fresh-data-dir> --keep-data --reasoning --hitl --dataset-name eastfin-revenue-pilot --out-dir artifacts\verify-eastfin\eval-datasets\eastfin-revenue-pilot\ --out artifacts\verify-eastfin\eval-datasets\eastfin-revenue-pilot\summary.json
+python .cursor\skills\verify-eastfin\helpers\control-eastfin.py fault-regression --seed 20261221 --data-dir <fresh-data-dir> --keep-data --retries 2 --out artifacts\verify-eastfin\fault-regression\fault-regression.json
+```
+Expected phase 4 observable results: HITL gates open and resolve with `status: open` then `status: resolved`; the second `cache-run` reports `subsequent_run_all_hit: true`; `eval-dataset` writes JSON, JSONL, and manifest with stable example ids; `fault-regression` reports `aggregate_recovered: true` across four scenarios.
+
 ## Evidence
 
 Prove the real CLI path, not internal setters or test helpers. Capture the command, exit code, and the JSON body it wrote. Verify side effects alongside visible output: the five raw snapshot CSVs, the copied canonical evidence, the audit chain, and the retained result artifacts.
@@ -80,12 +91,18 @@ Required proof artifacts for this slice, all under `artifacts\verify-eastfin\run
 - `replay.json` for deterministic replay
 - `benchmark.json` for the acceptance gate
 - `ephemeral-proof.json` proving cleanup leaves evidence behind
+- `case-gate\open-review.json`, `approve-review.json`, `open-approval.json`, and `approve-approval.json` for the HITL gate journey
+- `cache\cache-first.json`, `cache-second.json`, and the cache stats in evidence for semantic caching
+- `eval-datasets\eastfin-revenue-pilot\eastfin-revenue-pilot.json`, the matching `.jsonl`, and `manifest.json` for LangSmith-ready datasets
+- `fault-regression\fault-regression.json` for injected failure recovery across all four seams
 
 ## Cleanup
 
 There are no processes to kill; a short-lived CLI process exits on its own. An ephemeral run with no `--data-dir` and no `--keep-data` creates a temp directory, uses it, and removes it in a `finally` block. Cleanup removes only scratch state, never proof.
 
 Prove cleanup like this: run one ephemeral demo with no retained data, then check that no `eastfin-verify-*` directories remain in the temp root and the artifact files above still exist. Never kill by process name, never delete `artifacts` during verification cleanup.
+
+Phase 4 uses the same rules: `case-gate`, `cache-run`, `eval-dataset`, and `fault-regression` may create `.verification-data`, scratch cache databases, and scratch out directories. Cleanup removes only the scratch data dir and any scratch cache DB owned by that run; it never removes `artifacts\verify-eastfin\` or a cache DB the skill itself placed there as evidence. After cleanup, every phase-4 artifact listed above still exists.
 
 ## Helpers
 

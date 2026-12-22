@@ -49,3 +49,7 @@ Keep implementation details out of the map. Name only user paths, stable handles
 - [Run the benchmark gate](./benchmark-gate.md) covers six-class precision/recall and the go/no-go decision.
 - [Run offline evals](./offline-evals.md) covers local eval points, JSONL records, deterministic go/no-go, and the OCR boundary.
 - [Work with cases in the workbench](./workbench-ui.md) covers case queue, evidence view, review gates, approval, action/archive, and replay panel; the browser click path remains unverified until a browser control harness is available.
+- [Case gate HITL interrupts](./case-gate-hitl.md) covers open/review/approve/send-back gates with reviewer, approver, and auditor roles.
+- [Semantic cache](./semantic-cache.md) covers normalized semantic keys, cold first run, all-hit second run, stats, and invalidation.
+- [LangSmith evaluation datasets](./langsmith-eval-datasets.md) covers offline JSON/JSONL/manifest generation with stable example IDs and expected answers.
+- [Fault-injection regression](./fault-injection-regression.md) covers one-shot failure injection and recovery across adapter, engine, audit, and interrupt seams.
