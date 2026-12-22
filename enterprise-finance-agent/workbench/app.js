@@ -39,6 +39,30 @@
   }
 
   function loadState(payload) {
+  function loadServerSample() {
+    const button = $("load-server-sample");
+    if (button) {
+      button.disabled = true;
+      button.textContent = "Loading sample...";
+    }
+    fetch("./_harden.example.json")
+      .then(function (response) {
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status + " " + response.statusText);
+        }
+        return response.json();
+      })
+      .then(loadState)
+      .catch(function (error) {
+        renderOutput("Unable to load server sample: " + error.message);
+      })
+      .finally(function () {
+        if (button) {
+          button.disabled = false;
+          button.textContent = "Load server sample";
+        }
+      });
+  }
     if (!core) {
       renderOutput("Workbench core is missing. Reload with core.js loaded first.");
       return;

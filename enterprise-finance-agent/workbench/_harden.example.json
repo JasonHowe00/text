@@ -1,0 +1,2586 @@
+{
+  "schema_version": "1.1",
+  "run": {
+    "run_id": "revenue-demo-20261221",
+    "seed": 20261221,
+    "source_record_count": 45,
+    "canonical_record_count": 45,
+    "injected_anomaly_count": 6,
+    "finding_count": 49,
+    "case_count": 10,
+    "audit_integrity": true,
+    "audit_entry_count": 10,
+    "raw_snapshot_hash": "81651d75c00f3ce87ae605a08bf9f65d72198675e081500baced9d3b48979c79",
+    "data_dir": ".verification-data\\local-smoke-20261221",
+    "deterministic_replay": true
+  },
+  "cases": [
+    {
+      "case_id": "case-a0c09e8ae66f",
+      "metric": "revenue",
+      "entity": "POWERCO_CENTRAL",
+      "period": "2026-12-01",
+      "segment": "power",
+      "status": "new",
+      "anomalous": true,
+      "high_risk": true,
+      "risk_score": 0.9,
+      "primary_root_cause": "revenue_overstatement",
+      "contributing_causes": [
+        "revenue_overstatement"
+      ],
+      "confidence_score": 0.6672,
+      "confidence_components": {
+        "source_quality": 0.936,
+        "reconciliation_result": 0.1,
+        "evidence_completeness": 1.0,
+        "rule_coverage": 0.8,
+        "model_confidence": 0.8
+      },
+      "evidence_record_count": 5,
+      "finding_count": 5,
+      "findings": [
+        {
+          "finding_id": "rev_mgmt_vs_gl:POWERCO_CENTRAL|2026-12-01|power:amount_mismatch:2026-12-01",
+          "rule_id": "rev_mgmt_vs_gl",
+          "kind": "amount_mismatch",
+          "severity": "high",
+          "is_material": true,
+          "observed_a": "1121330376",
+          "observed_b": "871330376",
+          "difference": "250000000",
+          "expected": "1121330376",
+          "actual": "871330376",
+          "materiality_threshold": "100000",
+          "rule_name": "Management report revenue matches GL",
+          "metric": "revenue",
+          "entity": "POWERCO_CENTRAL",
+          "period": "2026-12-01",
+          "segment": "power",
+          "key": "POWERCO_CENTRAL|2026-12-01|power",
+          "source_a": "management_report",
+          "source_b": "erp_general_ledger",
+          "attributes": {
+            "total_source_records": 19
+          },
+          "risk_score": 0.9,
+          "evidence_record_ids": [
+            "MGMT-POWERCO_CENTRAL-5",
+            "GL-POWERCO_CENTRAL-1"
+          ],
+          "evidence_signals": [
+            "reported_exceeds_substantiated"
+          ]
+        },
+        {
+          "finding_id": "rev_gl_vs_invoice:POWERCO_CENTRAL|2026-12-01|power:matched:2026-12-01",
+          "rule_id": "rev_gl_vs_invoice",
+          "kind": "matched",
+          "severity": "low",
+          "is_material": false,
+          "observed_a": "871330376",
+          "observed_b": "871330376",
+          "difference": "0",
+          "expected": "871330376",
+          "actual": "871330376",
+          "materiality_threshold": "100000",
+          "rule_name": "GL revenue equals invoiced revenue",
+          "metric": "revenue",
+          "entity": "POWERCO_CENTRAL",
+          "period": "2026-12-01",
+          "segment": "power",
+          "key": "POWERCO_CENTRAL|2026-12-01|power",
+          "source_a": "erp_general_ledger",
+          "source_b": "invoicing",
+          "attributes": {
+            "total_source_records": 18
+          },
+          "risk_score": 0.12,
+          "evidence_record_ids": [
+            "GL-POWERCO_CENTRAL-1",
+            "INV-POWERCO_CENTRAL-2"
+          ],
+          "evidence_signals": []
+        },
+        {
+          "finding_id": "rev_invoice_vs_contract:POWERCO_CENTRAL|2026-12-01|power:matched:2026-12-01",
+          "rule_id": "rev_invoice_vs_contract",
+          "kind": "matched",
+          "severity": "low",
+          "is_material": false,
+          "observed_a": "871330376",
+          "observed_b": "871330376",
+          "difference": "0",
+          "expected": "871330376",
+          "actual": "871330376",
+          "materiality_threshold": "100000",
+          "rule_name": "Invoiced revenue equals contract consideration",
+          "metric": "revenue",
+          "entity": "POWERCO_CENTRAL",
+          "period": "2026-12-01",
+          "segment": "power",
+          "key": "POWERCO_CENTRAL|2026-12-01|power",
+          "source_a": "invoicing",
+          "source_b": "contracts",
+          "attributes": {
+            "total_source_records": 17
+          },
+          "risk_score": 0.12,
+          "evidence_record_ids": [
+            "INV-POWERCO_CENTRAL-2",
+            "CON-POWERCO_CENTRAL-3"
+          ],
+          "evidence_signals": []
+        },
+        {
+          "finding_id": "rev_gl_vs_bank:POWERCO_CENTRAL|2026-12-01|power:matched:2026-12-01",
+          "rule_id": "rev_gl_vs_bank",
+          "kind": "matched",
+          "severity": "low",
+          "is_material": false,
+          "observed_a": "871330376",
+          "observed_b": "871330376",
+          "difference": "0",
+          "expected": "871330376",
+          "actual": "871330376",
+          "materiality_threshold": "100000",
+          "rule_name": "GL revenue is supported by bank receipts",
+          "metric": "revenue",
+          "entity": "POWERCO_CENTRAL",
+          "period": "2026-12-01",
+          "segment": "power",
+          "key": "POWERCO_CENTRAL|2026-12-01|power",
+          "source_a": "erp_general_ledger",
+          "source_b": "bank_statements",
+          "attributes": {
+            "total_source_records": 19
+          },
+          "risk_score": 0.12,
+          "evidence_record_ids": [
+            "GL-POWERCO_CENTRAL-1",
+            "BANK-POWERCO_CENTRAL-4"
+          ],
+          "evidence_signals": []
+        },
+        {
+          "finding_id": "rev_invoice_vs_contract:POWERCO_CENTRAL|2026-12-01|power:matched:2026-12-01",
+          "rule_id": "rev_invoice_vs_contract",
+          "kind": "matched",
+          "severity": "low",
+          "is_material": false,
+          "observed_a": "871330376",
+          "observed_b": "871330376",
+          "difference": "0",
+          "expected": "871330376",
+          "actual": "871330376",
+          "materiality_threshold": "100000",
+          "rule_name": "Invoiced revenue matches contract consideration",
+          "metric": "revenue",
+          "entity": "POWERCO_CENTRAL",
+          "period": "2026-12-01",
+          "segment": "power",
+          "key": "POWERCO_CENTRAL|2026-12-01|power",
+          "source_a": "invoicing",
+          "source_b": "contracts",
+          "attributes": {
+            "total_source_records": 17
+          },
+          "risk_score": 0.12,
+          "evidence_record_ids": [
+            "INV-POWERCO_CENTRAL-2",
+            "CON-POWERCO_CENTRAL-3"
+          ],
+          "evidence_signals": []
+        }
+      ],
+      "audit_scope": "revenue-demo-20261221:revenue:POWERCO_CENTRAL:2026-12-01:power"
+    },
+    {
+      "case_id": "case-fe011862a3de",
+      "metric": "revenue",
+      "entity": "POWERCO_CENTRAL",
+      "period": "2026-12-01",
+      "segment": "service",
+      "status": "new",
+      "anomalous": false,
+      "high_risk": false,
+      "risk_score": 0.0,
+      "primary_root_cause": null,
+      "contributing_causes": [],
+      "confidence_score": 0.9672,
+      "confidence_components": {
+        "source_quality": 0.936,
+        "reconciliation_result": 1.0,
+        "evidence_completeness": 1.0,
+        "rule_coverage": 1.0,
+        "model_confidence": 0.8
+      },
+      "evidence_record_count": 5,
+      "finding_count": 5,
+      "findings": [
+        {
+          "finding_id": "rev_mgmt_vs_gl:POWERCO_CENTRAL|2026-12-01|service:matched:2026-12-01",
+          "rule_id": "rev_mgmt_vs_gl",
+          "kind": "matched",
+          "severity": "low",
+          "is_material": false,
+          "observed_a": "1053672113",
+          "observed_b": "1053672113",
+          "difference": "0",
+          "expected": "1053672113",
+          "actual": "1053672113",
+          "materiality_threshold": "100000",
+          "rule_name": "Management report revenue matches GL",
+          "metric": "revenue",
+          "entity": "POWERCO_CENTRAL",
+          "period": "2026-12-01",
+          "segment": "service",
+          "key": "POWERCO_CENTRAL|2026-12-01|service",
+          "source_a": "management_report",
+          "source_b": "erp_general_ledger",
+          "attributes": {
+            "total_source_records": 19
+          },
+          "risk_score": 0.12,
+          "evidence_record_ids": [
+            "MGMT-POWERCO_CENTRAL-15",
+            "GL-POWERCO_CENTRAL-11"
+          ],
+          "evidence_signals": []
+        },
+        {
+          "finding_id": "rev_gl_vs_invoice:POWERCO_CENTRAL|2026-12-01|service:matched:2026-12-01",
+          "rule_id": "rev_gl_vs_invoice",
+          "kind": "matched",
+          "severity": "low",
+          "is_material": false,
+          "observed_a": "1053672113",
+          "observed_b": "1053672113",
+          "difference": "0",
+          "expected": "1053672113",
+          "actual": "1053672113",
+          "materiality_threshold": "100000",
+          "rule_name": "GL revenue equals invoiced revenue",
+          "metric": "revenue",
+          "entity": "POWERCO_CENTRAL",
+          "period": "2026-12-01",
+          "segment": "service",
+          "key": "POWERCO_CENTRAL|2026-12-01|service",
+          "source_a": "erp_general_ledger",
+          "source_b": "invoicing",
+          "attributes": {
+            "total_source_records": 18
+          },
+          "risk_score": 0.12,
+          "evidence_record_ids": [
+            "GL-POWERCO_CENTRAL-11",
+            "INV-POWERCO_CENTRAL-12"
+          ],
+          "evidence_signals": []
+        },
+        {
+          "finding_id": "rev_invoice_vs_contract:POWERCO_CENTRAL|2026-12-01|service:matched:2026-12-01",
+          "rule_id": "rev_invoice_vs_contract",
+          "kind": "matched",
+          "severity": "low",
+          "is_material": false,
+          "observed_a": "1053672113",
+          "observed_b": "1053672113",
+          "difference": "0",
+          "expected": "1053672113",
+          "actual": "1053672113",
+          "materiality_threshold": "100000",
+          "rule_name": "Invoiced revenue equals contract consideration",
+          "metric": "revenue",
+          "entity": "POWERCO_CENTRAL",
+          "period": "2026-12-01",
+          "segment": "service",
+          "key": "POWERCO_CENTRAL|2026-12-01|service",
+          "source_a": "invoicing",
+          "source_b": "contracts",
+          "attributes": {
+            "total_source_records": 17
+          },
+          "risk_score": 0.12,
+          "evidence_record_ids": [
+            "INV-POWERCO_CENTRAL-12",
+            "CON-POWERCO_CENTRAL-13"
+          ],
+          "evidence_signals": []
+        },
+        {
+          "finding_id": "rev_gl_vs_bank:POWERCO_CENTRAL|2026-12-01|service:matched:2026-12-01",
+          "rule_id": "rev_gl_vs_bank",
+          "kind": "matched",
+          "severity": "low",
+          "is_material": false,
+          "observed_a": "1053672113",
+          "observed_b": "1053672113",
+          "difference": "0",
+          "expected": "1053672113",
+          "actual": "1053672113",
+          "materiality_threshold": "100000",
+          "rule_name": "GL revenue is supported by bank receipts",
+          "metric": "revenue",
+          "entity": "POWERCO_CENTRAL",
+          "period": "2026-12-01",
+          "segment": "service",
+          "key": "POWERCO_CENTRAL|2026-12-01|service",
+          "source_a": "erp_general_ledger",
+          "source_b": "bank_statements",
+          "attributes": {
+            "total_source_records": 19
+          },
+          "risk_score": 0.12,
+          "evidence_record_ids": [
+            "GL-POWERCO_CENTRAL-11",
+            "BANK-POWERCO_CENTRAL-14"
+          ],
+          "evidence_signals": []
+        },
+        {
+          "finding_id": "rev_invoice_vs_contract:POWERCO_CENTRAL|2026-12-01|service:matched:2026-12-01",
+          "rule_id": "rev_invoice_vs_contract",
+          "kind": "matched",
+          "severity": "low",
+          "is_material": false,
+          "observed_a": "1053672113",
+          "observed_b": "1053672113",
+          "difference": "0",
+          "expected": "1053672113",
+          "actual": "1053672113",
+          "materiality_threshold": "100000",
+          "rule_name": "Invoiced revenue matches contract consideration",
+          "metric": "revenue",
+          "entity": "POWERCO_CENTRAL",
+          "period": "2026-12-01",
+          "segment": "service",
+          "key": "POWERCO_CENTRAL|2026-12-01|service",
+          "source_a": "invoicing",
+          "source_b": "contracts",
+          "attributes": {
+            "total_source_records": 17
+          },
+          "risk_score": 0.12,
+          "evidence_record_ids": [
+            "INV-POWERCO_CENTRAL-12",
+            "CON-POWERCO_CENTRAL-13"
+          ],
+          "evidence_signals": []
+        }
+      ],
+      "audit_scope": "revenue-demo-20261221:revenue:POWERCO_CENTRAL:2026-12-01:service"
+    },
+    {
+      "case_id": "case-3b932859c1ee",
+      "metric": "revenue",
+      "entity": "POWERCO_CENTRAL",
+      "period": "2026-12-01",
+      "segment": "water",
+      "status": "new",
+      "anomalous": false,
+      "high_risk": false,
+      "risk_score": 0.0,
+      "primary_root_cause": null,
+      "contributing_causes": [],
+      "confidence_score": 0.9672,
+      "confidence_components": {
+        "source_quality": 0.936,
+        "reconciliation_result": 1.0,
+        "evidence_completeness": 1.0,
+        "rule_coverage": 1.0,
+        "model_confidence": 0.8
+      },
+      "evidence_record_count": 5,
+      "finding_count": 5,
+      "findings": [
+        {
+          "finding_id": "rev_mgmt_vs_gl:POWERCO_CENTRAL|2026-12-01|water:matched:2026-12-01",
+          "rule_id": "rev_mgmt_vs_gl",
+          "kind": "matched",
+          "severity": "low",
+          "is_material": false,
+          "observed_a": "1051215976",
+          "observed_b": "1051215976",
+          "difference": "0",
+          "expected": "1051215976",
+          "actual": "1051215976",
+          "materiality_threshold": "100000",
+          "rule_name": "Management report revenue matches GL",
+          "metric": "revenue",
+          "entity": "POWERCO_CENTRAL",
+          "period": "2026-12-01",
+          "segment": "water",
+          "key": "POWERCO_CENTRAL|2026-12-01|water",
+          "source_a": "management_report",
+          "source_b": "erp_general_ledger",
+          "attributes": {
+            "total_source_records": 19
+          },
+          "risk_score": 0.12,
+          "evidence_record_ids": [
+            "MGMT-POWERCO_CENTRAL-10",
+            "GL-POWERCO_CENTRAL-6"
+          ],
+          "evidence_signals": []
+        },
+        {
+          "finding_id": "rev_gl_vs_invoice:POWERCO_CENTRAL|2026-12-01|water:matched:2026-12-01",
+          "rule_id": "rev_gl_vs_invoice",
+          "kind": "matched",
+          "severity": "low",
+          "is_material": false,
+          "observed_a": "1051215976",
+          "observed_b": "1051215976",
+          "difference": "0",
+          "expected": "1051215976",
+          "actual": "1051215976",
+          "materiality_threshold": "100000",
+          "rule_name": "GL revenue equals invoiced revenue",
+          "metric": "revenue",
+          "entity": "POWERCO_CENTRAL",
+          "period": "2026-12-01",
+          "segment": "water",
+          "key": "POWERCO_CENTRAL|2026-12-01|water",
+          "source_a": "erp_general_ledger",
+          "source_b": "invoicing",
+          "attributes": {
+            "total_source_records": 18
+          },
+          "risk_score": 0.12,
+          "evidence_record_ids": [
+            "GL-POWERCO_CENTRAL-6",
+            "INV-POWERCO_CENTRAL-7"
+          ],
+          "evidence_signals": []
+        },
+        {
+          "finding_id": "rev_invoice_vs_contract:POWERCO_CENTRAL|2026-12-01|water:matched:2026-12-01",
+          "rule_id": "rev_invoice_vs_contract",
+          "kind": "matched",
+          "severity": "low",
+          "is_material": false,
+          "observed_a": "1051215976",
+          "observed_b": "1051215976",
+          "difference": "0",
+          "expected": "1051215976",
+          "actual": "1051215976",
+          "materiality_threshold": "100000",
+          "rule_name": "Invoiced revenue equals contract consideration",
+          "metric": "revenue",
+          "entity": "POWERCO_CENTRAL",
+          "period": "2026-12-01",
+          "segment": "water",
+          "key": "POWERCO_CENTRAL|2026-12-01|water",
+          "source_a": "invoicing",
+          "source_b": "contracts",
+          "attributes": {
+            "total_source_records": 17
+          },
+          "risk_score": 0.12,
+          "evidence_record_ids": [
+            "INV-POWERCO_CENTRAL-7",
+            "CON-POWERCO_CENTRAL-8"
+          ],
+          "evidence_signals": []
+        },
+        {
+          "finding_id": "rev_gl_vs_bank:POWERCO_CENTRAL|2026-12-01|water:matched:2026-12-01",
+          "rule_id": "rev_gl_vs_bank",
+          "kind": "matched",
+          "severity": "low",
+          "is_material": false,
+          "observed_a": "1051215976",
+          "observed_b": "1051215976",
+          "difference": "0",
+          "expected": "1051215976",
+          "actual": "1051215976",
+          "materiality_threshold": "100000",
+          "rule_name": "GL revenue is supported by bank receipts",
+          "metric": "revenue",
+          "entity": "POWERCO_CENTRAL",
+          "period": "2026-12-01",
+          "segment": "water",
+          "key": "POWERCO_CENTRAL|2026-12-01|water",
+          "source_a": "erp_general_ledger",
+          "source_b": "bank_statements",
+          "attributes": {
+            "total_source_records": 19
+          },
+          "risk_score": 0.12,
+          "evidence_record_ids": [
+            "GL-POWERCO_CENTRAL-6",
+            "BANK-POWERCO_CENTRAL-9"
+          ],
+          "evidence_signals": []
+        },
+        {
+          "finding_id": "rev_invoice_vs_contract:POWERCO_CENTRAL|2026-12-01|water:matched:2026-12-01",
+          "rule_id": "rev_invoice_vs_contract",
+          "kind": "matched",
+          "severity": "low",
+          "is_material": false,
+          "observed_a": "1051215976",
+          "observed_b": "1051215976",
+          "difference": "0",
+          "expected": "1051215976",
+          "actual": "1051215976",
+          "materiality_threshold": "100000",
+          "rule_name": "Invoiced revenue matches contract consideration",
+          "metric": "revenue",
+          "entity": "POWERCO_CENTRAL",
+          "period": "2026-12-01",
+          "segment": "water",
+          "key": "POWERCO_CENTRAL|2026-12-01|water",
+          "source_a": "invoicing",
+          "source_b": "contracts",
+          "attributes": {
+            "total_source_records": 17
+          },
+          "risk_score": 0.12,
+          "evidence_record_ids": [
+            "INV-POWERCO_CENTRAL-7",
+            "CON-POWERCO_CENTRAL-8"
+          ],
+          "evidence_signals": []
+        }
+      ],
+      "audit_scope": "revenue-demo-20261221:revenue:POWERCO_CENTRAL:2026-12-01:water"
+    },
+    {
+      "case_id": "case-5fb0901a74be",
+      "metric": "revenue",
+      "entity": "POWERCO_EAST",
+      "period": "2026-12-01",
+      "segment": "power",
+      "status": "new",
+      "anomalous": true,
+      "high_risk": true,
+      "risk_score": 0.9,
+      "primary_root_cause": "invoice_contract_mismatch",
+      "contributing_causes": [
+        "invoice_contract_mismatch",
+        "revenue_overstatement"
+      ],
+      "confidence_score": 0.6072,
+      "confidence_components": {
+        "source_quality": 0.936,
+        "reconciliation_result": 0.1,
+        "evidence_completeness": 1.0,
+        "rule_coverage": 0.4,
+        "model_confidence": 0.8
+      },
+      "evidence_record_count": 5,
+      "finding_count": 5,
+      "findings": [
+        {
+          "finding_id": "rev_mgmt_vs_gl:POWERCO_EAST|2026-12-01|power:matched:2026-12-01",
+          "rule_id": "rev_mgmt_vs_gl",
+          "kind": "matched",
+          "severity": "low",
+          "is_material": false,
+          "observed_a": "1531941277",
+          "observed_b": "1531941277",
+          "difference": "0",
+          "expected": "1531941277",
+          "actual": "1531941277",
+          "materiality_threshold": "100000",
+          "rule_name": "Management report revenue matches GL",
+          "metric": "revenue",
+          "entity": "POWERCO_EAST",
+          "period": "2026-12-01",
+          "segment": "power",
+          "key": "POWERCO_EAST|2026-12-01|power",
+          "source_a": "management_report",
+          "source_b": "erp_general_ledger",
+          "attributes": {
+            "total_source_records": 19
+          },
+          "risk_score": 0.12,
+          "evidence_record_ids": [
+            "MGMT-POWERCO_EAST-20",
+            "GL-POWERCO_EAST-16"
+          ],
+          "evidence_signals": []
+        },
+        {
+          "finding_id": "rev_gl_vs_invoice:POWERCO_EAST|2026-12-01|power:amount_mismatch:2026-12-01",
+          "rule_id": "rev_gl_vs_invoice",
+          "kind": "amount_mismatch",
+          "severity": "high",
+          "is_material": true,
+          "observed_a": "1531941277",
+          "observed_b": "1685135404",
+          "difference": "-153194127",
+          "expected": "1531941277",
+          "actual": "1685135404",
+          "materiality_threshold": "100000",
+          "rule_name": "GL revenue equals invoiced revenue",
+          "metric": "revenue",
+          "entity": "POWERCO_EAST",
+          "period": "2026-12-01",
+          "segment": "power",
+          "key": "POWERCO_EAST|2026-12-01|power",
+          "source_a": "erp_general_ledger",
+          "source_b": "invoicing",
+          "attributes": {
+            "total_source_records": 18
+          },
+          "risk_score": 0.9,
+          "evidence_record_ids": [
+            "GL-POWERCO_EAST-16",
+            "INV-POWERCO_EAST-17"
+          ],
+          "evidence_signals": [
+            "contract_mismatch"
+          ]
+        },
+        {
+          "finding_id": "rev_invoice_vs_contract:POWERCO_EAST|2026-12-01|power:amount_mismatch:2026-12-01",
+          "rule_id": "rev_invoice_vs_contract",
+          "kind": "amount_mismatch",
+          "severity": "high",
+          "is_material": true,
+          "observed_a": "1685135404",
+          "observed_b": "1531941277",
+          "difference": "153194127",
+          "expected": "1685135404",
+          "actual": "1531941277",
+          "materiality_threshold": "100000",
+          "rule_name": "Invoiced revenue equals contract consideration",
+          "metric": "revenue",
+          "entity": "POWERCO_EAST",
+          "period": "2026-12-01",
+          "segment": "power",
+          "key": "POWERCO_EAST|2026-12-01|power",
+          "source_a": "invoicing",
+          "source_b": "contracts",
+          "attributes": {
+            "total_source_records": 17
+          },
+          "risk_score": 0.9,
+          "evidence_record_ids": [
+            "INV-POWERCO_EAST-17",
+            "CON-POWERCO_EAST-18"
+          ],
+          "evidence_signals": [
+            "contract_mismatch"
+          ]
+        },
+        {
+          "finding_id": "rev_gl_vs_bank:POWERCO_EAST|2026-12-01|power:matched:2026-12-01",
+          "rule_id": "rev_gl_vs_bank",
+          "kind": "matched",
+          "severity": "low",
+          "is_material": false,
+          "observed_a": "1531941277",
+          "observed_b": "1531941277",
+          "difference": "0",
+          "expected": "1531941277",
+          "actual": "1531941277",
+          "materiality_threshold": "100000",
+          "rule_name": "GL revenue is supported by bank receipts",
+          "metric": "revenue",
+          "entity": "POWERCO_EAST",
+          "period": "2026-12-01",
+          "segment": "power",
+          "key": "POWERCO_EAST|2026-12-01|power",
+          "source_a": "erp_general_ledger",
+          "source_b": "bank_statements",
+          "attributes": {
+            "total_source_records": 19
+          },
+          "risk_score": 0.12,
+          "evidence_record_ids": [
+            "GL-POWERCO_EAST-16",
+            "BANK-POWERCO_EAST-19"
+          ],
+          "evidence_signals": []
+        },
+        {
+          "finding_id": "rev_invoice_vs_contract:POWERCO_EAST|2026-12-01|power:amount_mismatch:2026-12-01",
+          "rule_id": "rev_invoice_vs_contract",
+          "kind": "amount_mismatch",
+          "severity": "high",
+          "is_material": true,
+          "observed_a": "1685135404",
+          "observed_b": "1531941277",
+          "difference": "153194127",
+          "expected": "1685135404",
+          "actual": "1531941277",
+          "materiality_threshold": "100000",
+          "rule_name": "Invoiced revenue matches contract consideration",
+          "metric": "revenue",
+          "entity": "POWERCO_EAST",
+          "period": "2026-12-01",
+          "segment": "power",
+          "key": "POWERCO_EAST|2026-12-01|power",
+          "source_a": "invoicing",
+          "source_b": "contracts",
+          "attributes": {
+            "total_source_records": 17
+          },
+          "risk_score": 0.9,
+          "evidence_record_ids": [
+            "INV-POWERCO_EAST-17",
+            "CON-POWERCO_EAST-18"
+          ],
+          "evidence_signals": [
+            "contract_mismatch"
+          ]
+        }
+      ],
+      "audit_scope": "revenue-demo-20261221:revenue:POWERCO_EAST:2026-12-01:power"
+    },
+    {
+      "case_id": "case-f9e11e762ebb",
+      "metric": "revenue",
+      "entity": "POWERCO_EAST",
+      "period": "2026-12-01",
+      "segment": "service",
+      "status": "new",
+      "anomalous": true,
+      "high_risk": true,
+      "risk_score": 0.9,
+      "primary_root_cause": "missing_incomplete_source",
+      "contributing_causes": [
+        "missing_incomplete_source"
+      ],
+      "confidence_score": 0.6072,
+      "confidence_components": {
+        "source_quality": 0.936,
+        "reconciliation_result": 0.1,
+        "evidence_completeness": 1.0,
+        "rule_coverage": 0.4,
+        "model_confidence": 0.8
+      },
+      "evidence_record_count": 4,
+      "finding_count": 5,
+      "findings": [
+        {
+          "finding_id": "rev_mgmt_vs_gl:POWERCO_EAST|2026-12-01|service:matched:2026-12-01",
+          "rule_id": "rev_mgmt_vs_gl",
+          "kind": "matched",
+          "severity": "low",
+          "is_material": false,
+          "observed_a": "1402342692",
+          "observed_b": "1402342692",
+          "difference": "0",
+          "expected": "1402342692",
+          "actual": "1402342692",
+          "materiality_threshold": "100000",
+          "rule_name": "Management report revenue matches GL",
+          "metric": "revenue",
+          "entity": "POWERCO_EAST",
+          "period": "2026-12-01",
+          "segment": "service",
+          "key": "POWERCO_EAST|2026-12-01|service",
+          "source_a": "management_report",
+          "source_b": "erp_general_ledger",
+          "attributes": {
+            "total_source_records": 19
+          },
+          "risk_score": 0.12,
+          "evidence_record_ids": [
+            "MGMT-POWERCO_EAST-30",
+            "GL-POWERCO_EAST-26"
+          ],
+          "evidence_signals": []
+        },
+        {
+          "finding_id": "rev_gl_vs_invoice:POWERCO_EAST|2026-12-01|service:missing_source:2026-12-01",
+          "rule_id": "rev_gl_vs_invoice",
+          "kind": "missing_source",
+          "severity": "high",
+          "is_material": true,
+          "observed_a": "1402342692",
+          "observed_b": "0",
+          "difference": "1402342692",
+          "expected": "1402342692",
+          "actual": "0",
+          "materiality_threshold": "100000",
+          "rule_name": "GL revenue equals invoiced revenue",
+          "metric": "revenue",
+          "entity": "POWERCO_EAST",
+          "period": "2026-12-01",
+          "segment": "service",
+          "key": "POWERCO_EAST|2026-12-01|service",
+          "source_a": "erp_general_ledger",
+          "source_b": "invoicing",
+          "attributes": {
+            "total_source_records": 18
+          },
+          "risk_score": 0.9,
+          "evidence_record_ids": [
+            "GL-POWERCO_EAST-26"
+          ],
+          "evidence_signals": []
+        },
+        {
+          "finding_id": "rev_invoice_vs_contract:POWERCO_EAST|2026-12-01|service:missing_source:2026-12-01",
+          "rule_id": "rev_invoice_vs_contract",
+          "kind": "missing_source",
+          "severity": "high",
+          "is_material": true,
+          "observed_a": "0",
+          "observed_b": "1402342692",
+          "difference": "-1402342692",
+          "expected": "0",
+          "actual": "1402342692",
+          "materiality_threshold": "100000",
+          "rule_name": "Invoiced revenue equals contract consideration",
+          "metric": "revenue",
+          "entity": "POWERCO_EAST",
+          "period": "2026-12-01",
+          "segment": "service",
+          "key": "POWERCO_EAST|2026-12-01|service",
+          "source_a": "invoicing",
+          "source_b": "contracts",
+          "attributes": {
+            "total_source_records": 17
+          },
+          "risk_score": 0.9,
+          "evidence_record_ids": [
+            "CON-POWERCO_EAST-28"
+          ],
+          "evidence_signals": []
+        },
+        {
+          "finding_id": "rev_gl_vs_bank:POWERCO_EAST|2026-12-01|service:matched:2026-12-01",
+          "rule_id": "rev_gl_vs_bank",
+          "kind": "matched",
+          "severity": "low",
+          "is_material": false,
+          "observed_a": "1402342692",
+          "observed_b": "1402342692",
+          "difference": "0",
+          "expected": "1402342692",
+          "actual": "1402342692",
+          "materiality_threshold": "100000",
+          "rule_name": "GL revenue is supported by bank receipts",
+          "metric": "revenue",
+          "entity": "POWERCO_EAST",
+          "period": "2026-12-01",
+          "segment": "service",
+          "key": "POWERCO_EAST|2026-12-01|service",
+          "source_a": "erp_general_ledger",
+          "source_b": "bank_statements",
+          "attributes": {
+            "total_source_records": 19
+          },
+          "risk_score": 0.12,
+          "evidence_record_ids": [
+            "GL-POWERCO_EAST-26",
+            "BANK-POWERCO_EAST-29"
+          ],
+          "evidence_signals": []
+        },
+        {
+          "finding_id": "rev_invoice_vs_contract:POWERCO_EAST|2026-12-01|service:missing_source:2026-12-01",
+          "rule_id": "rev_invoice_vs_contract",
+          "kind": "missing_source",
+          "severity": "high",
+          "is_material": true,
+          "observed_a": "0",
+          "observed_b": "1402342692",
+          "difference": "-1402342692",
+          "expected": "0",
+          "actual": "1402342692",
+          "materiality_threshold": "100000",
+          "rule_name": "Invoiced revenue matches contract consideration",
+          "metric": "revenue",
+          "entity": "POWERCO_EAST",
+          "period": "2026-12-01",
+          "segment": "service",
+          "key": "POWERCO_EAST|2026-12-01|service",
+          "source_a": "invoicing",
+          "source_b": "contracts",
+          "attributes": {
+            "total_source_records": 17
+          },
+          "risk_score": 0.9,
+          "evidence_record_ids": [
+            "CON-POWERCO_EAST-28"
+          ],
+          "evidence_signals": []
+        }
+      ],
+      "audit_scope": "revenue-demo-20261221:revenue:POWERCO_EAST:2026-12-01:service"
+    },
+    {
+      "case_id": "case-df29fdd506a6",
+      "metric": "revenue",
+      "entity": "POWERCO_EAST",
+      "period": "2026-12-01",
+      "segment": "water",
+      "status": "new",
+      "anomalous": true,
+      "high_risk": true,
+      "risk_score": 0.9,
+      "primary_root_cause": "missing_incomplete_source",
+      "contributing_causes": [
+        "missing_incomplete_source"
+      ],
+      "confidence_score": 0.6072,
+      "confidence_components": {
+        "source_quality": 0.936,
+        "reconciliation_result": 0.1,
+        "evidence_completeness": 1.0,
+        "rule_coverage": 0.4,
+        "model_confidence": 0.8
+      },
+      "evidence_record_count": 4,
+      "finding_count": 5,
+      "findings": [
+        {
+          "finding_id": "rev_mgmt_vs_gl:POWERCO_EAST|2026-12-01|water:matched:2026-12-01",
+          "rule_id": "rev_mgmt_vs_gl",
+          "kind": "matched",
+          "severity": "low",
+          "is_material": false,
+          "observed_a": "1279564971",
+          "observed_b": "1279564971",
+          "difference": "0",
+          "expected": "1279564971",
+          "actual": "1279564971",
+          "materiality_threshold": "100000",
+          "rule_name": "Management report revenue matches GL",
+          "metric": "revenue",
+          "entity": "POWERCO_EAST",
+          "period": "2026-12-01",
+          "segment": "water",
+          "key": "POWERCO_EAST|2026-12-01|water",
+          "source_a": "management_report",
+          "source_b": "erp_general_ledger",
+          "attributes": {
+            "total_source_records": 19
+          },
+          "risk_score": 0.12,
+          "evidence_record_ids": [
+            "MGMT-POWERCO_EAST-25",
+            "GL-POWERCO_EAST-21"
+          ],
+          "evidence_signals": []
+        },
+        {
+          "finding_id": "rev_gl_vs_invoice:POWERCO_EAST|2026-12-01|water:missing_source:2026-12-01",
+          "rule_id": "rev_gl_vs_invoice",
+          "kind": "missing_source",
+          "severity": "high",
+          "is_material": true,
+          "observed_a": "1279564971",
+          "observed_b": "0",
+          "difference": "1279564971",
+          "expected": "1279564971",
+          "actual": "0",
+          "materiality_threshold": "100000",
+          "rule_name": "GL revenue equals invoiced revenue",
+          "metric": "revenue",
+          "entity": "POWERCO_EAST",
+          "period": "2026-12-01",
+          "segment": "water",
+          "key": "POWERCO_EAST|2026-12-01|water",
+          "source_a": "erp_general_ledger",
+          "source_b": "invoicing",
+          "attributes": {
+            "total_source_records": 18
+          },
+          "risk_score": 0.9,
+          "evidence_record_ids": [
+            "GL-POWERCO_EAST-21"
+          ],
+          "evidence_signals": []
+        },
+        {
+          "finding_id": "rev_invoice_vs_contract:POWERCO_EAST|2026-12-01|water:missing_source:2026-12-01",
+          "rule_id": "rev_invoice_vs_contract",
+          "kind": "missing_source",
+          "severity": "high",
+          "is_material": true,
+          "observed_a": "0",
+          "observed_b": "1279564971",
+          "difference": "-1279564971",
+          "expected": "0",
+          "actual": "1279564971",
+          "materiality_threshold": "100000",
+          "rule_name": "Invoiced revenue equals contract consideration",
+          "metric": "revenue",
+          "entity": "POWERCO_EAST",
+          "period": "2026-12-01",
+          "segment": "water",
+          "key": "POWERCO_EAST|2026-12-01|water",
+          "source_a": "invoicing",
+          "source_b": "contracts",
+          "attributes": {
+            "total_source_records": 17
+          },
+          "risk_score": 0.9,
+          "evidence_record_ids": [
+            "CON-POWERCO_EAST-23"
+          ],
+          "evidence_signals": []
+        },
+        {
+          "finding_id": "rev_gl_vs_bank:POWERCO_EAST|2026-12-01|water:matched:2026-12-01",
+          "rule_id": "rev_gl_vs_bank",
+          "kind": "matched",
+          "severity": "low",
+          "is_material": false,
+          "observed_a": "1279564971",
+          "observed_b": "1279564971",
+          "difference": "0",
+          "expected": "1279564971",
+          "actual": "1279564971",
+          "materiality_threshold": "100000",
+          "rule_name": "GL revenue is supported by bank receipts",
+          "metric": "revenue",
+          "entity": "POWERCO_EAST",
+          "period": "2026-12-01",
+          "segment": "water",
+          "key": "POWERCO_EAST|2026-12-01|water",
+          "source_a": "erp_general_ledger",
+          "source_b": "bank_statements",
+          "attributes": {
+            "total_source_records": 19
+          },
+          "risk_score": 0.12,
+          "evidence_record_ids": [
+            "GL-POWERCO_EAST-21",
+            "BANK-POWERCO_EAST-24"
+          ],
+          "evidence_signals": []
+        },
+        {
+          "finding_id": "rev_invoice_vs_contract:POWERCO_EAST|2026-12-01|water:missing_source:2026-12-01",
+          "rule_id": "rev_invoice_vs_contract",
+          "kind": "missing_source",
+          "severity": "high",
+          "is_material": true,
+          "observed_a": "0",
+          "observed_b": "1279564971",
+          "difference": "-1279564971",
+          "expected": "0",
+          "actual": "1279564971",
+          "materiality_threshold": "100000",
+          "rule_name": "Invoiced revenue matches contract consideration",
+          "metric": "revenue",
+          "entity": "POWERCO_EAST",
+          "period": "2026-12-01",
+          "segment": "water",
+          "key": "POWERCO_EAST|2026-12-01|water",
+          "source_a": "invoicing",
+          "source_b": "contracts",
+          "attributes": {
+            "total_source_records": 17
+          },
+          "risk_score": 0.9,
+          "evidence_record_ids": [
+            "CON-POWERCO_EAST-23"
+          ],
+          "evidence_signals": []
+        }
+      ],
+      "audit_scope": "revenue-demo-20261221:revenue:POWERCO_EAST:2026-12-01:water"
+    },
+    {
+      "case_id": "case-a6c1c644874b",
+      "metric": "revenue",
+      "entity": "POWERCO_EAST",
+      "period": "2027-01-01",
+      "segment": "service",
+      "status": "new",
+      "anomalous": true,
+      "high_risk": true,
+      "risk_score": 0.9,
+      "primary_root_cause": "timing_difference",
+      "contributing_causes": [
+        "timing_difference"
+      ],
+      "confidence_score": 0.3012,
+      "confidence_components": {
+        "source_quality": 0.9433,
+        "reconciliation_result": 0.1,
+        "evidence_completeness": 0.25,
+        "rule_coverage": 0.0,
+        "model_confidence": 0.2
+      },
+      "evidence_record_count": 1,
+      "finding_count": 3,
+      "findings": [
+        {
+          "finding_id": "rev_gl_vs_invoice:POWERCO_EAST|2027-01-01|service:missing_source:2027-01-01",
+          "rule_id": "rev_gl_vs_invoice",
+          "kind": "missing_source",
+          "severity": "high",
+          "is_material": true,
+          "observed_a": "0",
+          "observed_b": "1402342692",
+          "difference": "-1402342692",
+          "expected": "0",
+          "actual": "1402342692",
+          "materiality_threshold": "100000",
+          "rule_name": "GL revenue equals invoiced revenue",
+          "metric": "revenue",
+          "entity": "POWERCO_EAST",
+          "period": "2027-01-01",
+          "segment": "service",
+          "key": "POWERCO_EAST|2027-01-01|service",
+          "source_a": "erp_general_ledger",
+          "source_b": "invoicing",
+          "attributes": {
+            "total_source_records": 18
+          },
+          "risk_score": 0.9,
+          "evidence_record_ids": [
+            "INV-POWERCO_EAST-27"
+          ],
+          "evidence_signals": [
+            "period_shift"
+          ]
+        },
+        {
+          "finding_id": "rev_invoice_vs_contract:POWERCO_EAST|2027-01-01|service:missing_source:2027-01-01",
+          "rule_id": "rev_invoice_vs_contract",
+          "kind": "missing_source",
+          "severity": "high",
+          "is_material": true,
+          "observed_a": "1402342692",
+          "observed_b": "0",
+          "difference": "1402342692",
+          "expected": "1402342692",
+          "actual": "0",
+          "materiality_threshold": "100000",
+          "rule_name": "Invoiced revenue equals contract consideration",
+          "metric": "revenue",
+          "entity": "POWERCO_EAST",
+          "period": "2027-01-01",
+          "segment": "service",
+          "key": "POWERCO_EAST|2027-01-01|service",
+          "source_a": "invoicing",
+          "source_b": "contracts",
+          "attributes": {
+            "total_source_records": 17
+          },
+          "risk_score": 0.9,
+          "evidence_record_ids": [
+            "INV-POWERCO_EAST-27"
+          ],
+          "evidence_signals": [
+            "period_shift"
+          ]
+        },
+        {
+          "finding_id": "rev_invoice_vs_contract:POWERCO_EAST|2027-01-01|service:missing_source:2027-01-01",
+          "rule_id": "rev_invoice_vs_contract",
+          "kind": "missing_source",
+          "severity": "high",
+          "is_material": true,
+          "observed_a": "1402342692",
+          "observed_b": "0",
+          "difference": "1402342692",
+          "expected": "1402342692",
+          "actual": "0",
+          "materiality_threshold": "100000",
+          "rule_name": "Invoiced revenue matches contract consideration",
+          "metric": "revenue",
+          "entity": "POWERCO_EAST",
+          "period": "2027-01-01",
+          "segment": "service",
+          "key": "POWERCO_EAST|2027-01-01|service",
+          "source_a": "invoicing",
+          "source_b": "contracts",
+          "attributes": {
+            "total_source_records": 17
+          },
+          "risk_score": 0.9,
+          "evidence_record_ids": [
+            "INV-POWERCO_EAST-27"
+          ],
+          "evidence_signals": [
+            "period_shift"
+          ]
+        }
+      ],
+      "audit_scope": "revenue-demo-20261221:revenue:POWERCO_EAST:2027-01-01:service"
+    },
+    {
+      "case_id": "case-4e1c21dd3b5b",
+      "metric": "revenue",
+      "entity": "POWERCO_NORTH",
+      "period": "2026-12-01",
+      "segment": "power",
+      "status": "new",
+      "anomalous": true,
+      "high_risk": true,
+      "risk_score": 0.9,
+      "primary_root_cause": "duplicate_posting",
+      "contributing_causes": [
+        "duplicate_posting",
+        "revenue_overstatement"
+      ],
+      "confidence_score": 0.5972,
+      "confidence_components": {
+        "source_quality": 0.936,
+        "reconciliation_result": 0.1,
+        "evidence_completeness": 1.0,
+        "rule_coverage": 0.3333,
+        "model_confidence": 0.8
+      },
+      "evidence_record_count": 6,
+      "finding_count": 6,
+      "findings": [
+        {
+          "finding_id": "rev_mgmt_vs_gl:POWERCO_NORTH|2026-12-01|power:amount_mismatch:2026-12-01",
+          "rule_id": "rev_mgmt_vs_gl",
+          "kind": "amount_mismatch",
+          "severity": "high",
+          "is_material": true,
+          "observed_a": "850335869",
+          "observed_b": "1700671738",
+          "difference": "-850335869",
+          "expected": "850335869",
+          "actual": "1700671738",
+          "materiality_threshold": "100000",
+          "rule_name": "Management report revenue matches GL",
+          "metric": "revenue",
+          "entity": "POWERCO_NORTH",
+          "period": "2026-12-01",
+          "segment": "power",
+          "key": "POWERCO_NORTH|2026-12-01|power",
+          "source_a": "management_report",
+          "source_b": "erp_general_ledger",
+          "attributes": {
+            "total_source_records": 19
+          },
+          "risk_score": 0.9,
+          "evidence_record_ids": [
+            "MGMT-POWERCO_NORTH-35",
+            "GL-POWERCO_NORTH-31",
+            "GL-POWERCO_NORTH-31-DUP"
+          ],
+          "evidence_signals": [
+            "duplicate_record"
+          ]
+        },
+        {
+          "finding_id": "rev_gl_vs_invoice:POWERCO_NORTH|2026-12-01|power:amount_mismatch:2026-12-01",
+          "rule_id": "rev_gl_vs_invoice",
+          "kind": "amount_mismatch",
+          "severity": "high",
+          "is_material": true,
+          "observed_a": "1700671738",
+          "observed_b": "850335869",
+          "difference": "850335869",
+          "expected": "1700671738",
+          "actual": "850335869",
+          "materiality_threshold": "100000",
+          "rule_name": "GL revenue equals invoiced revenue",
+          "metric": "revenue",
+          "entity": "POWERCO_NORTH",
+          "period": "2026-12-01",
+          "segment": "power",
+          "key": "POWERCO_NORTH|2026-12-01|power",
+          "source_a": "erp_general_ledger",
+          "source_b": "invoicing",
+          "attributes": {
+            "total_source_records": 18
+          },
+          "risk_score": 0.9,
+          "evidence_record_ids": [
+            "GL-POWERCO_NORTH-31",
+            "GL-POWERCO_NORTH-31-DUP",
+            "INV-POWERCO_NORTH-32"
+          ],
+          "evidence_signals": [
+            "duplicate_record"
+          ]
+        },
+        {
+          "finding_id": "rev_invoice_vs_contract:POWERCO_NORTH|2026-12-01|power:matched:2026-12-01",
+          "rule_id": "rev_invoice_vs_contract",
+          "kind": "matched",
+          "severity": "low",
+          "is_material": false,
+          "observed_a": "850335869",
+          "observed_b": "850335869",
+          "difference": "0",
+          "expected": "850335869",
+          "actual": "850335869",
+          "materiality_threshold": "100000",
+          "rule_name": "Invoiced revenue equals contract consideration",
+          "metric": "revenue",
+          "entity": "POWERCO_NORTH",
+          "period": "2026-12-01",
+          "segment": "power",
+          "key": "POWERCO_NORTH|2026-12-01|power",
+          "source_a": "invoicing",
+          "source_b": "contracts",
+          "attributes": {
+            "total_source_records": 17
+          },
+          "risk_score": 0.12,
+          "evidence_record_ids": [
+            "INV-POWERCO_NORTH-32",
+            "CON-POWERCO_NORTH-33"
+          ],
+          "evidence_signals": []
+        },
+        {
+          "finding_id": "rev_gl_vs_bank:POWERCO_NORTH|2026-12-01|power:amount_mismatch:2026-12-01",
+          "rule_id": "rev_gl_vs_bank",
+          "kind": "amount_mismatch",
+          "severity": "high",
+          "is_material": true,
+          "observed_a": "1700671738",
+          "observed_b": "850335869",
+          "difference": "850335869",
+          "expected": "1700671738",
+          "actual": "850335869",
+          "materiality_threshold": "100000",
+          "rule_name": "GL revenue is supported by bank receipts",
+          "metric": "revenue",
+          "entity": "POWERCO_NORTH",
+          "period": "2026-12-01",
+          "segment": "power",
+          "key": "POWERCO_NORTH|2026-12-01|power",
+          "source_a": "erp_general_ledger",
+          "source_b": "bank_statements",
+          "attributes": {
+            "total_source_records": 19
+          },
+          "risk_score": 0.9,
+          "evidence_record_ids": [
+            "GL-POWERCO_NORTH-31",
+            "GL-POWERCO_NORTH-31-DUP",
+            "BANK-POWERCO_NORTH-34"
+          ],
+          "evidence_signals": [
+            "duplicate_record"
+          ]
+        },
+        {
+          "finding_id": "gl_duplicate_posting:POWERCO_NORTH|2026-12-01|power|GLDOC-POWERCO_NORTH-31:duplicate:2026-12-01",
+          "rule_id": "gl_duplicate_posting",
+          "kind": "duplicate",
+          "severity": "high",
+          "is_material": true,
+          "observed_a": "1700671738",
+          "observed_b": "1700671738",
+          "difference": "1700671738",
+          "expected": "1700671738",
+          "actual": "1700671738",
+          "materiality_threshold": "0.01",
+          "rule_name": "Duplicate GL posting",
+          "metric": "revenue",
+          "entity": "POWERCO_NORTH",
+          "period": "2026-12-01",
+          "segment": "power",
+          "key": "POWERCO_NORTH|2026-12-01|power|GLDOC-POWERCO_NORTH-31",
+          "source_a": "erp_general_ledger",
+          "source_b": "erp_general_ledger",
+          "attributes": {
+            "duplicate_count": 2
+          },
+          "risk_score": 0.9,
+          "evidence_record_ids": [
+            "GL-POWERCO_NORTH-31",
+            "GL-POWERCO_NORTH-31-DUP"
+          ],
+          "evidence_signals": [
+            "duplicate_record"
+          ]
+        },
+        {
+          "finding_id": "rev_invoice_vs_contract:POWERCO_NORTH|2026-12-01|power:matched:2026-12-01",
+          "rule_id": "rev_invoice_vs_contract",
+          "kind": "matched",
+          "severity": "low",
+          "is_material": false,
+          "observed_a": "850335869",
+          "observed_b": "850335869",
+          "difference": "0",
+          "expected": "850335869",
+          "actual": "850335869",
+          "materiality_threshold": "100000",
+          "rule_name": "Invoiced revenue matches contract consideration",
+          "metric": "revenue",
+          "entity": "POWERCO_NORTH",
+          "period": "2026-12-01",
+          "segment": "power",
+          "key": "POWERCO_NORTH|2026-12-01|power",
+          "source_a": "invoicing",
+          "source_b": "contracts",
+          "attributes": {
+            "total_source_records": 17
+          },
+          "risk_score": 0.12,
+          "evidence_record_ids": [
+            "INV-POWERCO_NORTH-32",
+            "CON-POWERCO_NORTH-33"
+          ],
+          "evidence_signals": []
+        }
+      ],
+      "audit_scope": "revenue-demo-20261221:revenue:POWERCO_NORTH:2026-12-01:power"
+    },
+    {
+      "case_id": "case-1e466d001e5b",
+      "metric": "revenue",
+      "entity": "POWERCO_NORTH",
+      "period": "2026-12-01",
+      "segment": "service",
+      "status": "new",
+      "anomalous": true,
+      "high_risk": true,
+      "risk_score": 0.9,
+      "primary_root_cause": "classification_error",
+      "contributing_causes": [
+        "classification_error",
+        "revenue_overstatement"
+      ],
+      "confidence_score": 0.6072,
+      "confidence_components": {
+        "source_quality": 0.936,
+        "reconciliation_result": 0.1,
+        "evidence_completeness": 1.0,
+        "rule_coverage": 0.4,
+        "model_confidence": 0.8
+      },
+      "evidence_record_count": 6,
+      "finding_count": 5,
+      "findings": [
+        {
+          "finding_id": "rev_mgmt_vs_gl:POWERCO_NORTH|2026-12-01|service:amount_mismatch:2026-12-01",
+          "rule_id": "rev_mgmt_vs_gl",
+          "kind": "amount_mismatch",
+          "severity": "high",
+          "is_material": true,
+          "observed_a": "875994053",
+          "observed_b": "2403878505",
+          "difference": "-1527884452",
+          "expected": "875994053",
+          "actual": "2403878505",
+          "materiality_threshold": "100000",
+          "rule_name": "Management report revenue matches GL",
+          "metric": "revenue",
+          "entity": "POWERCO_NORTH",
+          "period": "2026-12-01",
+          "segment": "service",
+          "key": "POWERCO_NORTH|2026-12-01|service",
+          "source_a": "management_report",
+          "source_b": "erp_general_ledger",
+          "attributes": {
+            "total_source_records": 19
+          },
+          "risk_score": 0.9,
+          "evidence_record_ids": [
+            "MGMT-POWERCO_NORTH-45",
+            "GL-POWERCO_NORTH-36",
+            "GL-POWERCO_NORTH-41"
+          ],
+          "evidence_signals": [
+            "segment_drift"
+          ]
+        },
+        {
+          "finding_id": "rev_gl_vs_invoice:POWERCO_NORTH|2026-12-01|service:amount_mismatch:2026-12-01",
+          "rule_id": "rev_gl_vs_invoice",
+          "kind": "amount_mismatch",
+          "severity": "high",
+          "is_material": true,
+          "observed_a": "2403878505",
+          "observed_b": "875994053",
+          "difference": "1527884452",
+          "expected": "2403878505",
+          "actual": "875994053",
+          "materiality_threshold": "100000",
+          "rule_name": "GL revenue equals invoiced revenue",
+          "metric": "revenue",
+          "entity": "POWERCO_NORTH",
+          "period": "2026-12-01",
+          "segment": "service",
+          "key": "POWERCO_NORTH|2026-12-01|service",
+          "source_a": "erp_general_ledger",
+          "source_b": "invoicing",
+          "attributes": {
+            "total_source_records": 18
+          },
+          "risk_score": 0.9,
+          "evidence_record_ids": [
+            "GL-POWERCO_NORTH-36",
+            "GL-POWERCO_NORTH-41",
+            "INV-POWERCO_NORTH-42"
+          ],
+          "evidence_signals": [
+            "segment_drift"
+          ]
+        },
+        {
+          "finding_id": "rev_invoice_vs_contract:POWERCO_NORTH|2026-12-01|service:matched:2026-12-01",
+          "rule_id": "rev_invoice_vs_contract",
+          "kind": "matched",
+          "severity": "low",
+          "is_material": false,
+          "observed_a": "875994053",
+          "observed_b": "875994053",
+          "difference": "0",
+          "expected": "875994053",
+          "actual": "875994053",
+          "materiality_threshold": "100000",
+          "rule_name": "Invoiced revenue equals contract consideration",
+          "metric": "revenue",
+          "entity": "POWERCO_NORTH",
+          "period": "2026-12-01",
+          "segment": "service",
+          "key": "POWERCO_NORTH|2026-12-01|service",
+          "source_a": "invoicing",
+          "source_b": "contracts",
+          "attributes": {
+            "total_source_records": 17
+          },
+          "risk_score": 0.12,
+          "evidence_record_ids": [
+            "INV-POWERCO_NORTH-42",
+            "CON-POWERCO_NORTH-43"
+          ],
+          "evidence_signals": []
+        },
+        {
+          "finding_id": "rev_gl_vs_bank:POWERCO_NORTH|2026-12-01|service:amount_mismatch:2026-12-01",
+          "rule_id": "rev_gl_vs_bank",
+          "kind": "amount_mismatch",
+          "severity": "high",
+          "is_material": true,
+          "observed_a": "2403878505",
+          "observed_b": "875994053",
+          "difference": "1527884452",
+          "expected": "2403878505",
+          "actual": "875994053",
+          "materiality_threshold": "100000",
+          "rule_name": "GL revenue is supported by bank receipts",
+          "metric": "revenue",
+          "entity": "POWERCO_NORTH",
+          "period": "2026-12-01",
+          "segment": "service",
+          "key": "POWERCO_NORTH|2026-12-01|service",
+          "source_a": "erp_general_ledger",
+          "source_b": "bank_statements",
+          "attributes": {
+            "total_source_records": 19
+          },
+          "risk_score": 0.9,
+          "evidence_record_ids": [
+            "GL-POWERCO_NORTH-36",
+            "GL-POWERCO_NORTH-41",
+            "BANK-POWERCO_NORTH-44"
+          ],
+          "evidence_signals": [
+            "segment_drift"
+          ]
+        },
+        {
+          "finding_id": "rev_invoice_vs_contract:POWERCO_NORTH|2026-12-01|service:matched:2026-12-01",
+          "rule_id": "rev_invoice_vs_contract",
+          "kind": "matched",
+          "severity": "low",
+          "is_material": false,
+          "observed_a": "875994053",
+          "observed_b": "875994053",
+          "difference": "0",
+          "expected": "875994053",
+          "actual": "875994053",
+          "materiality_threshold": "100000",
+          "rule_name": "Invoiced revenue matches contract consideration",
+          "metric": "revenue",
+          "entity": "POWERCO_NORTH",
+          "period": "2026-12-01",
+          "segment": "service",
+          "key": "POWERCO_NORTH|2026-12-01|service",
+          "source_a": "invoicing",
+          "source_b": "contracts",
+          "attributes": {
+            "total_source_records": 17
+          },
+          "risk_score": 0.12,
+          "evidence_record_ids": [
+            "INV-POWERCO_NORTH-42",
+            "CON-POWERCO_NORTH-43"
+          ],
+          "evidence_signals": []
+        }
+      ],
+      "audit_scope": "revenue-demo-20261221:revenue:POWERCO_NORTH:2026-12-01:service"
+    },
+    {
+      "case_id": "case-becd14712433",
+      "metric": "revenue",
+      "entity": "POWERCO_NORTH",
+      "period": "2026-12-01",
+      "segment": "water",
+      "status": "new",
+      "anomalous": true,
+      "high_risk": true,
+      "risk_score": 0.9,
+      "primary_root_cause": "missing_incomplete_source",
+      "contributing_causes": [
+        "missing_incomplete_source"
+      ],
+      "confidence_score": 0.6072,
+      "confidence_components": {
+        "source_quality": 0.936,
+        "reconciliation_result": 0.1,
+        "evidence_completeness": 1.0,
+        "rule_coverage": 0.4,
+        "model_confidence": 0.8
+      },
+      "evidence_record_count": 4,
+      "finding_count": 5,
+      "findings": [
+        {
+          "finding_id": "rev_mgmt_vs_gl:POWERCO_NORTH|2026-12-01|water:missing_source:2026-12-01",
+          "rule_id": "rev_mgmt_vs_gl",
+          "kind": "missing_source",
+          "severity": "high",
+          "is_material": true,
+          "observed_a": "1527884452",
+          "observed_b": "0",
+          "difference": "1527884452",
+          "expected": "1527884452",
+          "actual": "0",
+          "materiality_threshold": "100000",
+          "rule_name": "Management report revenue matches GL",
+          "metric": "revenue",
+          "entity": "POWERCO_NORTH",
+          "period": "2026-12-01",
+          "segment": "water",
+          "key": "POWERCO_NORTH|2026-12-01|water",
+          "source_a": "management_report",
+          "source_b": "erp_general_ledger",
+          "attributes": {
+            "total_source_records": 19
+          },
+          "risk_score": 0.9,
+          "evidence_record_ids": [
+            "MGMT-POWERCO_NORTH-40"
+          ],
+          "evidence_signals": []
+        },
+        {
+          "finding_id": "rev_gl_vs_invoice:POWERCO_NORTH|2026-12-01|water:missing_source:2026-12-01",
+          "rule_id": "rev_gl_vs_invoice",
+          "kind": "missing_source",
+          "severity": "high",
+          "is_material": true,
+          "observed_a": "0",
+          "observed_b": "1527884452",
+          "difference": "-1527884452",
+          "expected": "0",
+          "actual": "1527884452",
+          "materiality_threshold": "100000",
+          "rule_name": "GL revenue equals invoiced revenue",
+          "metric": "revenue",
+          "entity": "POWERCO_NORTH",
+          "period": "2026-12-01",
+          "segment": "water",
+          "key": "POWERCO_NORTH|2026-12-01|water",
+          "source_a": "erp_general_ledger",
+          "source_b": "invoicing",
+          "attributes": {
+            "total_source_records": 18
+          },
+          "risk_score": 0.9,
+          "evidence_record_ids": [
+            "INV-POWERCO_NORTH-37"
+          ],
+          "evidence_signals": []
+        },
+        {
+          "finding_id": "rev_invoice_vs_contract:POWERCO_NORTH|2026-12-01|water:matched:2026-12-01",
+          "rule_id": "rev_invoice_vs_contract",
+          "kind": "matched",
+          "severity": "low",
+          "is_material": false,
+          "observed_a": "1527884452",
+          "observed_b": "1527884452",
+          "difference": "0",
+          "expected": "1527884452",
+          "actual": "1527884452",
+          "materiality_threshold": "100000",
+          "rule_name": "Invoiced revenue equals contract consideration",
+          "metric": "revenue",
+          "entity": "POWERCO_NORTH",
+          "period": "2026-12-01",
+          "segment": "water",
+          "key": "POWERCO_NORTH|2026-12-01|water",
+          "source_a": "invoicing",
+          "source_b": "contracts",
+          "attributes": {
+            "total_source_records": 17
+          },
+          "risk_score": 0.12,
+          "evidence_record_ids": [
+            "INV-POWERCO_NORTH-37",
+            "CON-POWERCO_NORTH-38"
+          ],
+          "evidence_signals": []
+        },
+        {
+          "finding_id": "rev_gl_vs_bank:POWERCO_NORTH|2026-12-01|water:missing_source:2026-12-01",
+          "rule_id": "rev_gl_vs_bank",
+          "kind": "missing_source",
+          "severity": "high",
+          "is_material": true,
+          "observed_a": "0",
+          "observed_b": "1527884452",
+          "difference": "-1527884452",
+          "expected": "0",
+          "actual": "1527884452",
+          "materiality_threshold": "100000",
+          "rule_name": "GL revenue is supported by bank receipts",
+          "metric": "revenue",
+          "entity": "POWERCO_NORTH",
+          "period": "2026-12-01",
+          "segment": "water",
+          "key": "POWERCO_NORTH|2026-12-01|water",
+          "source_a": "erp_general_ledger",
+          "source_b": "bank_statements",
+          "attributes": {
+            "total_source_records": 19
+          },
+          "risk_score": 0.9,
+          "evidence_record_ids": [
+            "BANK-POWERCO_NORTH-39"
+          ],
+          "evidence_signals": []
+        },
+        {
+          "finding_id": "rev_invoice_vs_contract:POWERCO_NORTH|2026-12-01|water:matched:2026-12-01",
+          "rule_id": "rev_invoice_vs_contract",
+          "kind": "matched",
+          "severity": "low",
+          "is_material": false,
+          "observed_a": "1527884452",
+          "observed_b": "1527884452",
+          "difference": "0",
+          "expected": "1527884452",
+          "actual": "1527884452",
+          "materiality_threshold": "100000",
+          "rule_name": "Invoiced revenue matches contract consideration",
+          "metric": "revenue",
+          "entity": "POWERCO_NORTH",
+          "period": "2026-12-01",
+          "segment": "water",
+          "key": "POWERCO_NORTH|2026-12-01|water",
+          "source_a": "invoicing",
+          "source_b": "contracts",
+          "attributes": {
+            "total_source_records": 17
+          },
+          "risk_score": 0.12,
+          "evidence_record_ids": [
+            "INV-POWERCO_NORTH-37",
+            "CON-POWERCO_NORTH-38"
+          ],
+          "evidence_signals": []
+        }
+      ],
+      "audit_scope": "revenue-demo-20261221:revenue:POWERCO_NORTH:2026-12-01:water"
+    }
+  ],
+  "anomalies": [
+    {
+      "anomaly_id": "A1",
+      "anomaly_class": "duplicate_posting",
+      "entity": "POWERCO_NORTH",
+      "period": "2026-12-01",
+      "segment": "power",
+      "source": "erp_general_ledger",
+      "expected_root_cause": "duplicate_posting",
+      "description": "GL revenue posting for POWERCO_NORTH/power appears twice with the same document key."
+    },
+    {
+      "anomaly_id": "A2",
+      "anomaly_class": "classification_error",
+      "entity": "POWERCO_NORTH",
+      "period": "2026-12-01",
+      "segment": "water",
+      "source": "erp_general_ledger",
+      "expected_root_cause": "classification_error",
+      "description": "GL revenue for POWERCO_NORTH/water was posted to the service segment."
+    },
+    {
+      "anomaly_id": "A3",
+      "anomaly_class": "timing_difference",
+      "entity": "POWERCO_NORTH",
+      "period": "2026-12-01",
+      "segment": "service",
+      "source": "invoicing",
+      "expected_root_cause": "timing_difference",
+      "description": "Invoice for POWERCO_NORTH/service was recognized in the following period."
+    },
+    {
+      "anomaly_id": "A4",
+      "anomaly_class": "invoice_mismatch",
+      "entity": "POWERCO_EAST",
+      "period": "2026-12-01",
+      "segment": "power",
+      "source": "invoicing",
+      "expected_root_cause": "invoice_contract_mismatch",
+      "description": "Invoiced revenue for POWERCO_EAST/power exceeds the contract and GL amount."
+    },
+    {
+      "anomaly_id": "A5",
+      "anomaly_class": "missing_source",
+      "entity": "POWERCO_EAST",
+      "period": "2026-12-01",
+      "segment": "water",
+      "source": "invoicing",
+      "expected_root_cause": "missing_incomplete_source",
+      "description": "Invoice source record for POWERCO_EAST/water is absent while GL and bank records exist."
+    },
+    {
+      "anomaly_id": "A6",
+      "anomaly_class": "revenue_overstatement",
+      "entity": "POWERCO_CENTRAL",
+      "period": "2026-12-01",
+      "segment": "power",
+      "source": "management_report",
+      "expected_root_cause": "revenue_overstatement",
+      "description": "Management report revenue for POWERCO_CENTRAL/power exceeds GL, invoice, contract, and bank evidence."
+    }
+  ],
+  "reasoning": null,
+  "metric_registry": {
+    "metric_ids": [
+      "revenue"
+    ],
+    "versions": {
+      "revenue": "1.0"
+    },
+    "formula_versions": {
+      "revenue": "2026.12.1"
+    }
+  },
+  "routing": [
+    {
+      "case_id": "case-a0c09e8ae66f",
+      "metric": "revenue",
+      "entity": "POWERCO_CENTRAL",
+      "period": "2026-12-01",
+      "segment": "power",
+      "primary_route": "im_alert",
+      "routes": [
+        "im_alert",
+        "active_case",
+        "background_review"
+      ],
+      "risk_score": 0.9,
+      "severity": "high",
+      "material": true,
+      "high_risk": true,
+      "reasons": [
+        "risk score above IM alert threshold",
+        "risk score above active case threshold",
+        "risk score above background review threshold"
+      ],
+      "im_alert": true
+    },
+    {
+      "case_id": "case-fe011862a3de",
+      "metric": "revenue",
+      "entity": "POWERCO_CENTRAL",
+      "period": "2026-12-01",
+      "segment": "service",
+      "primary_route": "no_action",
+      "routes": [
+        "no_action"
+      ],
+      "risk_score": 0.0,
+      "severity": "low",
+      "material": false,
+      "high_risk": false,
+      "reasons": [
+        "below background review threshold"
+      ],
+      "im_alert": false
+    },
+    {
+      "case_id": "case-3b932859c1ee",
+      "metric": "revenue",
+      "entity": "POWERCO_CENTRAL",
+      "period": "2026-12-01",
+      "segment": "water",
+      "primary_route": "no_action",
+      "routes": [
+        "no_action"
+      ],
+      "risk_score": 0.0,
+      "severity": "low",
+      "material": false,
+      "high_risk": false,
+      "reasons": [
+        "below background review threshold"
+      ],
+      "im_alert": false
+    },
+    {
+      "case_id": "case-5fb0901a74be",
+      "metric": "revenue",
+      "entity": "POWERCO_EAST",
+      "period": "2026-12-01",
+      "segment": "power",
+      "primary_route": "im_alert",
+      "routes": [
+        "im_alert",
+        "active_case",
+        "background_review"
+      ],
+      "risk_score": 0.9,
+      "severity": "high",
+      "material": true,
+      "high_risk": true,
+      "reasons": [
+        "risk score above IM alert threshold",
+        "risk score above active case threshold",
+        "risk score above background review threshold"
+      ],
+      "im_alert": true
+    },
+    {
+      "case_id": "case-f9e11e762ebb",
+      "metric": "revenue",
+      "entity": "POWERCO_EAST",
+      "period": "2026-12-01",
+      "segment": "service",
+      "primary_route": "im_alert",
+      "routes": [
+        "im_alert",
+        "active_case",
+        "background_review"
+      ],
+      "risk_score": 0.9,
+      "severity": "high",
+      "material": true,
+      "high_risk": true,
+      "reasons": [
+        "risk score above IM alert threshold",
+        "risk score above active case threshold",
+        "risk score above background review threshold"
+      ],
+      "im_alert": true
+    },
+    {
+      "case_id": "case-df29fdd506a6",
+      "metric": "revenue",
+      "entity": "POWERCO_EAST",
+      "period": "2026-12-01",
+      "segment": "water",
+      "primary_route": "im_alert",
+      "routes": [
+        "im_alert",
+        "active_case",
+        "background_review"
+      ],
+      "risk_score": 0.9,
+      "severity": "high",
+      "material": true,
+      "high_risk": true,
+      "reasons": [
+        "risk score above IM alert threshold",
+        "risk score above active case threshold",
+        "risk score above background review threshold"
+      ],
+      "im_alert": true
+    },
+    {
+      "case_id": "case-a6c1c644874b",
+      "metric": "revenue",
+      "entity": "POWERCO_EAST",
+      "period": "2027-01-01",
+      "segment": "service",
+      "primary_route": "im_alert",
+      "routes": [
+        "im_alert",
+        "active_case",
+        "background_review"
+      ],
+      "risk_score": 0.9,
+      "severity": "high",
+      "material": true,
+      "high_risk": true,
+      "reasons": [
+        "risk score above IM alert threshold",
+        "risk score above active case threshold",
+        "risk score above background review threshold"
+      ],
+      "im_alert": true
+    },
+    {
+      "case_id": "case-4e1c21dd3b5b",
+      "metric": "revenue",
+      "entity": "POWERCO_NORTH",
+      "period": "2026-12-01",
+      "segment": "power",
+      "primary_route": "im_alert",
+      "routes": [
+        "im_alert",
+        "active_case",
+        "background_review"
+      ],
+      "risk_score": 0.9,
+      "severity": "high",
+      "material": true,
+      "high_risk": true,
+      "reasons": [
+        "risk score above IM alert threshold",
+        "risk score above active case threshold",
+        "risk score above background review threshold"
+      ],
+      "im_alert": true
+    },
+    {
+      "case_id": "case-1e466d001e5b",
+      "metric": "revenue",
+      "entity": "POWERCO_NORTH",
+      "period": "2026-12-01",
+      "segment": "service",
+      "primary_route": "im_alert",
+      "routes": [
+        "im_alert",
+        "active_case",
+        "background_review"
+      ],
+      "risk_score": 0.9,
+      "severity": "high",
+      "material": true,
+      "high_risk": true,
+      "reasons": [
+        "risk score above IM alert threshold",
+        "risk score above active case threshold",
+        "risk score above background review threshold"
+      ],
+      "im_alert": true
+    },
+    {
+      "case_id": "case-becd14712433",
+      "metric": "revenue",
+      "entity": "POWERCO_NORTH",
+      "period": "2026-12-01",
+      "segment": "water",
+      "primary_route": "im_alert",
+      "routes": [
+        "im_alert",
+        "active_case",
+        "background_review"
+      ],
+      "risk_score": 0.9,
+      "severity": "high",
+      "material": true,
+      "high_risk": true,
+      "reasons": [
+        "risk score above IM alert threshold",
+        "risk score above active case threshold",
+        "risk score above background review threshold"
+      ],
+      "im_alert": true
+    }
+  ],
+  "im_alerts": [
+    {
+      "channel": "file",
+      "title": "High-risk finding: im_alert",
+      "body": "Case case-a0c09e8ae66f requires review; primary route is im_alert.",
+      "severity": "high",
+      "risk_score": 0.9,
+      "routes": [
+        "im_alert",
+        "active_case",
+        "background_review"
+      ],
+      "case_scope": "revenue:POWERCO_CENTRAL:2026-12-01:power",
+      "sent_at": "2026-12-22T05:55:55.619824",
+      "payload": {
+        "case_id": "case-a0c09e8ae66f",
+        "reasons": [
+          "risk score above IM alert threshold",
+          "risk score above active case threshold",
+          "risk score above background review threshold"
+        ],
+        "material": true,
+        "high_risk": true
+      }
+    },
+    {
+      "channel": "file",
+      "title": "High-risk finding: im_alert",
+      "body": "Case case-5fb0901a74be requires review; primary route is im_alert.",
+      "severity": "high",
+      "risk_score": 0.9,
+      "routes": [
+        "im_alert",
+        "active_case",
+        "background_review"
+      ],
+      "case_scope": "revenue:POWERCO_EAST:2026-12-01:power",
+      "sent_at": "2026-12-22T05:55:55.621830",
+      "payload": {
+        "case_id": "case-5fb0901a74be",
+        "reasons": [
+          "risk score above IM alert threshold",
+          "risk score above active case threshold",
+          "risk score above background review threshold"
+        ],
+        "material": true,
+        "high_risk": true
+      }
+    },
+    {
+      "channel": "file",
+      "title": "High-risk finding: im_alert",
+      "body": "Case case-f9e11e762ebb requires review; primary route is im_alert.",
+      "severity": "high",
+      "risk_score": 0.9,
+      "routes": [
+        "im_alert",
+        "active_case",
+        "background_review"
+      ],
+      "case_scope": "revenue:POWERCO_EAST:2026-12-01:service",
+      "sent_at": "2026-12-22T05:55:55.630055",
+      "payload": {
+        "case_id": "case-f9e11e762ebb",
+        "reasons": [
+          "risk score above IM alert threshold",
+          "risk score above active case threshold",
+          "risk score above background review threshold"
+        ],
+        "material": true,
+        "high_risk": true
+      }
+    },
+    {
+      "channel": "file",
+      "title": "High-risk finding: im_alert",
+      "body": "Case case-df29fdd506a6 requires review; primary route is im_alert.",
+      "severity": "high",
+      "risk_score": 0.9,
+      "routes": [
+        "im_alert",
+        "active_case",
+        "background_review"
+      ],
+      "case_scope": "revenue:POWERCO_EAST:2026-12-01:water",
+      "sent_at": "2026-12-22T05:55:55.631056",
+      "payload": {
+        "case_id": "case-df29fdd506a6",
+        "reasons": [
+          "risk score above IM alert threshold",
+          "risk score above active case threshold",
+          "risk score above background review threshold"
+        ],
+        "material": true,
+        "high_risk": true
+      }
+    },
+    {
+      "channel": "file",
+      "title": "High-risk finding: im_alert",
+      "body": "Case case-a6c1c644874b requires review; primary route is im_alert.",
+      "severity": "high",
+      "risk_score": 0.9,
+      "routes": [
+        "im_alert",
+        "active_case",
+        "background_review"
+      ],
+      "case_scope": "revenue:POWERCO_EAST:2027-01-01:service",
+      "sent_at": "2026-12-22T05:55:55.631056",
+      "payload": {
+        "case_id": "case-a6c1c644874b",
+        "reasons": [
+          "risk score above IM alert threshold",
+          "risk score above active case threshold",
+          "risk score above background review threshold"
+        ],
+        "material": true,
+        "high_risk": true
+      }
+    },
+    {
+      "channel": "file",
+      "title": "High-risk finding: im_alert",
+      "body": "Case case-4e1c21dd3b5b requires review; primary route is im_alert.",
+      "severity": "high",
+      "risk_score": 0.9,
+      "routes": [
+        "im_alert",
+        "active_case",
+        "background_review"
+      ],
+      "case_scope": "revenue:POWERCO_NORTH:2026-12-01:power",
+      "sent_at": "2026-12-22T05:55:55.632138",
+      "payload": {
+        "case_id": "case-4e1c21dd3b5b",
+        "reasons": [
+          "risk score above IM alert threshold",
+          "risk score above active case threshold",
+          "risk score above background review threshold"
+        ],
+        "material": true,
+        "high_risk": true
+      }
+    },
+    {
+      "channel": "file",
+      "title": "High-risk finding: im_alert",
+      "body": "Case case-1e466d001e5b requires review; primary route is im_alert.",
+      "severity": "high",
+      "risk_score": 0.9,
+      "routes": [
+        "im_alert",
+        "active_case",
+        "background_review"
+      ],
+      "case_scope": "revenue:POWERCO_NORTH:2026-12-01:service",
+      "sent_at": "2026-12-22T05:55:55.632138",
+      "payload": {
+        "case_id": "case-1e466d001e5b",
+        "reasons": [
+          "risk score above IM alert threshold",
+          "risk score above active case threshold",
+          "risk score above background review threshold"
+        ],
+        "material": true,
+        "high_risk": true
+      }
+    },
+    {
+      "channel": "file",
+      "title": "High-risk finding: im_alert",
+      "body": "Case case-becd14712433 requires review; primary route is im_alert.",
+      "severity": "high",
+      "risk_score": 0.9,
+      "routes": [
+        "im_alert",
+        "active_case",
+        "background_review"
+      ],
+      "case_scope": "revenue:POWERCO_NORTH:2026-12-01:water",
+      "sent_at": "2026-12-22T05:55:55.633061",
+      "payload": {
+        "case_id": "case-becd14712433",
+        "reasons": [
+          "risk score above IM alert threshold",
+          "risk score above active case threshold",
+          "risk score above background review threshold"
+        ],
+        "material": true,
+        "high_risk": true
+      }
+    }
+  ],
+  "calibration": {
+    "metric_id": "revenue",
+    "seed": 20261221,
+    "audit_integrity": true,
+    "recommended_threshold": 0.0,
+    "recommended_go_no_go": "go",
+    "recommendation_reason": "Chosen threshold maximizes precision plus recall and is the lowest threshold that achieves that combined score.",
+    "threshold_range": [
+      0.0,
+      0.8
+    ],
+    "rows": [
+      {
+        "confidence_threshold": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "audit_integrity": true,
+        "go_no_go": "go",
+        "detected_classes": [
+          "duplicate_posting",
+          "classification_error",
+          "timing_difference",
+          "invoice_contract_mismatch",
+          "missing_incomplete_source",
+          "revenue_overstatement"
+        ],
+        "missed_classes": []
+      },
+      {
+        "confidence_threshold": 0.5,
+        "precision": 0.8333,
+        "recall": 0.8333,
+        "audit_integrity": true,
+        "go_no_go": "no-go",
+        "detected_classes": [
+          "duplicate_posting",
+          "classification_error",
+          "invoice_contract_mismatch",
+          "missing_incomplete_source",
+          "revenue_overstatement"
+        ],
+        "missed_classes": [
+          "timing_difference"
+        ]
+      },
+      {
+        "confidence_threshold": 0.8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "audit_integrity": true,
+        "go_no_go": "no-go",
+        "detected_classes": [],
+        "missed_classes": [
+          "duplicate_posting",
+          "classification_error",
+          "timing_difference",
+          "invoice_contract_mismatch",
+          "missing_incomplete_source",
+          "revenue_overstatement"
+        ]
+      }
+    ]
+  },
+  "audit_entries": [
+    {
+      "sequence": 0,
+      "scope_key": "case-a0c09e8ae66f",
+      "phase": "case_completed",
+      "raw_snapshot_hash": "81651d75c00f3ce87ae605a08bf9f65d72198675e081500baced9d3b48979c79",
+      "canonical_hash": "37238139eb0daf731b49083d3454e4c65871414e1f0d3fd5bae9614ab1cfa8e1",
+      "versions": {
+        "rules": "1.0",
+        "mapping": "1.0",
+        "model": "deterministic",
+        "benchmark_seed": "20261221"
+      },
+      "action_trace": [
+        "finding:rev_mgmt_vs_gl:POWERCO_CENTRAL|2026-12-01|power:amount_mismatch:2026-12-01",
+        "finding:rev_gl_vs_invoice:POWERCO_CENTRAL|2026-12-01|power:matched:2026-12-01",
+        "finding:rev_invoice_vs_contract:POWERCO_CENTRAL|2026-12-01|power:matched:2026-12-01",
+        "finding:rev_gl_vs_bank:POWERCO_CENTRAL|2026-12-01|power:matched:2026-12-01",
+        "finding:rev_invoice_vs_contract:POWERCO_CENTRAL|2026-12-01|power:matched:2026-12-01"
+      ],
+      "actor_role": "system",
+      "previous_hash": "genesis",
+      "created_at": "2026-12-22T05:55:55.618384",
+      "entry_hash": "7349501861895bac671874efe07592c017883b15d7635c6aae80d72c0a6507cf"
+    },
+    {
+      "sequence": 1,
+      "scope_key": "case-fe011862a3de",
+      "phase": "case_completed",
+      "raw_snapshot_hash": "81651d75c00f3ce87ae605a08bf9f65d72198675e081500baced9d3b48979c79",
+      "canonical_hash": "46cea5bf0215cc3832b66899f332f336e0af510ca96cbc6de8e717df25ec14e8",
+      "versions": {
+        "rules": "1.0",
+        "mapping": "1.0",
+        "model": "deterministic",
+        "benchmark_seed": "20261221"
+      },
+      "action_trace": [
+        "finding:rev_mgmt_vs_gl:POWERCO_CENTRAL|2026-12-01|service:matched:2026-12-01",
+        "finding:rev_gl_vs_invoice:POWERCO_CENTRAL|2026-12-01|service:matched:2026-12-01",
+        "finding:rev_invoice_vs_contract:POWERCO_CENTRAL|2026-12-01|service:matched:2026-12-01",
+        "finding:rev_gl_vs_bank:POWERCO_CENTRAL|2026-12-01|service:matched:2026-12-01",
+        "finding:rev_invoice_vs_contract:POWERCO_CENTRAL|2026-12-01|service:matched:2026-12-01"
+      ],
+      "actor_role": "system",
+      "previous_hash": "7349501861895bac671874efe07592c017883b15d7635c6aae80d72c0a6507cf",
+      "created_at": "2026-12-22T05:55:55.618384",
+      "entry_hash": "356dee0fc15d908f77c90b61bc424ea0532ff3b7d69d78e23cdddb3f1b7f7f2e"
+    },
+    {
+      "sequence": 2,
+      "scope_key": "case-3b932859c1ee",
+      "phase": "case_completed",
+      "raw_snapshot_hash": "81651d75c00f3ce87ae605a08bf9f65d72198675e081500baced9d3b48979c79",
+      "canonical_hash": "d8e2fcbc4bdc7bfd1c3ce3f15f834d11d56375d305a01e58bce6d95d1e8aebc8",
+      "versions": {
+        "rules": "1.0",
+        "mapping": "1.0",
+        "model": "deterministic",
+        "benchmark_seed": "20261221"
+      },
+      "action_trace": [
+        "finding:rev_mgmt_vs_gl:POWERCO_CENTRAL|2026-12-01|water:matched:2026-12-01",
+        "finding:rev_gl_vs_invoice:POWERCO_CENTRAL|2026-12-01|water:matched:2026-12-01",
+        "finding:rev_invoice_vs_contract:POWERCO_CENTRAL|2026-12-01|water:matched:2026-12-01",
+        "finding:rev_gl_vs_bank:POWERCO_CENTRAL|2026-12-01|water:matched:2026-12-01",
+        "finding:rev_invoice_vs_contract:POWERCO_CENTRAL|2026-12-01|water:matched:2026-12-01"
+      ],
+      "actor_role": "system",
+      "previous_hash": "356dee0fc15d908f77c90b61bc424ea0532ff3b7d69d78e23cdddb3f1b7f7f2e",
+      "created_at": "2026-12-22T05:55:55.618384",
+      "entry_hash": "542853900addc0c36e6b791dfc3c3f08bba06c8fcf309a41c6a981a7e0659579"
+    },
+    {
+      "sequence": 3,
+      "scope_key": "case-5fb0901a74be",
+      "phase": "case_completed",
+      "raw_snapshot_hash": "81651d75c00f3ce87ae605a08bf9f65d72198675e081500baced9d3b48979c79",
+      "canonical_hash": "bc6e18af9c77901f944ce95f14146924d48e84291813aed464039e208b64b3c0",
+      "versions": {
+        "rules": "1.0",
+        "mapping": "1.0",
+        "model": "deterministic",
+        "benchmark_seed": "20261221"
+      },
+      "action_trace": [
+        "finding:rev_mgmt_vs_gl:POWERCO_EAST|2026-12-01|power:matched:2026-12-01",
+        "finding:rev_gl_vs_invoice:POWERCO_EAST|2026-12-01|power:amount_mismatch:2026-12-01",
+        "finding:rev_invoice_vs_contract:POWERCO_EAST|2026-12-01|power:amount_mismatch:2026-12-01",
+        "finding:rev_gl_vs_bank:POWERCO_EAST|2026-12-01|power:matched:2026-12-01",
+        "finding:rev_invoice_vs_contract:POWERCO_EAST|2026-12-01|power:amount_mismatch:2026-12-01"
+      ],
+      "actor_role": "system",
+      "previous_hash": "542853900addc0c36e6b791dfc3c3f08bba06c8fcf309a41c6a981a7e0659579",
+      "created_at": "2026-12-22T05:55:55.618384",
+      "entry_hash": "241e401e46a6992d16f6e6cdd87f1bcb9a4432c1e354ae816f81567469d85e8d"
+    },
+    {
+      "sequence": 4,
+      "scope_key": "case-f9e11e762ebb",
+      "phase": "case_completed",
+      "raw_snapshot_hash": "81651d75c00f3ce87ae605a08bf9f65d72198675e081500baced9d3b48979c79",
+      "canonical_hash": "4584207554ff27e79b40a61af10bc1be77f7848079ed8befdc6178b0eeaf91f3",
+      "versions": {
+        "rules": "1.0",
+        "mapping": "1.0",
+        "model": "deterministic",
+        "benchmark_seed": "20261221"
+      },
+      "action_trace": [
+        "finding:rev_mgmt_vs_gl:POWERCO_EAST|2026-12-01|service:matched:2026-12-01",
+        "finding:rev_gl_vs_invoice:POWERCO_EAST|2026-12-01|service:missing_source:2026-12-01",
+        "finding:rev_invoice_vs_contract:POWERCO_EAST|2026-12-01|service:missing_source:2026-12-01",
+        "finding:rev_gl_vs_bank:POWERCO_EAST|2026-12-01|service:matched:2026-12-01",
+        "finding:rev_invoice_vs_contract:POWERCO_EAST|2026-12-01|service:missing_source:2026-12-01"
+      ],
+      "actor_role": "system",
+      "previous_hash": "241e401e46a6992d16f6e6cdd87f1bcb9a4432c1e354ae816f81567469d85e8d",
+      "created_at": "2026-12-22T05:55:55.618384",
+      "entry_hash": "25e44b9f031bedb63cd0f2c1fd200b15698eade752618c7fd603e9e6db0a7770"
+    },
+    {
+      "sequence": 5,
+      "scope_key": "case-df29fdd506a6",
+      "phase": "case_completed",
+      "raw_snapshot_hash": "81651d75c00f3ce87ae605a08bf9f65d72198675e081500baced9d3b48979c79",
+      "canonical_hash": "e92d17cc9fbfbcccc782992db244ac111f73e60d38dd731ec1f84102f59f2cec",
+      "versions": {
+        "rules": "1.0",
+        "mapping": "1.0",
+        "model": "deterministic",
+        "benchmark_seed": "20261221"
+      },
+      "action_trace": [
+        "finding:rev_mgmt_vs_gl:POWERCO_EAST|2026-12-01|water:matched:2026-12-01",
+        "finding:rev_gl_vs_invoice:POWERCO_EAST|2026-12-01|water:missing_source:2026-12-01",
+        "finding:rev_invoice_vs_contract:POWERCO_EAST|2026-12-01|water:missing_source:2026-12-01",
+        "finding:rev_gl_vs_bank:POWERCO_EAST|2026-12-01|water:matched:2026-12-01",
+        "finding:rev_invoice_vs_contract:POWERCO_EAST|2026-12-01|water:missing_source:2026-12-01"
+      ],
+      "actor_role": "system",
+      "previous_hash": "25e44b9f031bedb63cd0f2c1fd200b15698eade752618c7fd603e9e6db0a7770",
+      "created_at": "2026-12-22T05:55:55.618384",
+      "entry_hash": "79fe343df92db3a490e4718d2555a85726a7cecd11c4a8cff503df62f462b729"
+    },
+    {
+      "sequence": 6,
+      "scope_key": "case-a6c1c644874b",
+      "phase": "case_completed",
+      "raw_snapshot_hash": "81651d75c00f3ce87ae605a08bf9f65d72198675e081500baced9d3b48979c79",
+      "canonical_hash": "3d15debcc4d8eb5cdb42bd830acb7ea036ee3337c9987869e0c1a2a8619ce2af",
+      "versions": {
+        "rules": "1.0",
+        "mapping": "1.0",
+        "model": "deterministic",
+        "benchmark_seed": "20261221"
+      },
+      "action_trace": [
+        "finding:rev_gl_vs_invoice:POWERCO_EAST|2027-01-01|service:missing_source:2027-01-01",
+        "finding:rev_invoice_vs_contract:POWERCO_EAST|2027-01-01|service:missing_source:2027-01-01",
+        "finding:rev_invoice_vs_contract:POWERCO_EAST|2027-01-01|service:missing_source:2027-01-01"
+      ],
+      "actor_role": "system",
+      "previous_hash": "79fe343df92db3a490e4718d2555a85726a7cecd11c4a8cff503df62f462b729",
+      "created_at": "2026-12-22T05:55:55.618384",
+      "entry_hash": "d86fd06598b13da194ee3cf5183a99540a27bf14182cf5b08bae12fad7b9918f"
+    },
+    {
+      "sequence": 7,
+      "scope_key": "case-4e1c21dd3b5b",
+      "phase": "case_completed",
+      "raw_snapshot_hash": "81651d75c00f3ce87ae605a08bf9f65d72198675e081500baced9d3b48979c79",
+      "canonical_hash": "13183643eb125f5488553d136f3b42ef05d78a2500fdabb55ffdd379d453d9b5",
+      "versions": {
+        "rules": "1.0",
+        "mapping": "1.0",
+        "model": "deterministic",
+        "benchmark_seed": "20261221"
+      },
+      "action_trace": [
+        "finding:rev_mgmt_vs_gl:POWERCO_NORTH|2026-12-01|power:amount_mismatch:2026-12-01",
+        "finding:rev_gl_vs_invoice:POWERCO_NORTH|2026-12-01|power:amount_mismatch:2026-12-01",
+        "finding:rev_invoice_vs_contract:POWERCO_NORTH|2026-12-01|power:matched:2026-12-01",
+        "finding:rev_gl_vs_bank:POWERCO_NORTH|2026-12-01|power:amount_mismatch:2026-12-01",
+        "finding:gl_duplicate_posting:POWERCO_NORTH|2026-12-01|power|GLDOC-POWERCO_NORTH-31:duplicate:2026-12-01",
+        "finding:rev_invoice_vs_contract:POWERCO_NORTH|2026-12-01|power:matched:2026-12-01"
+      ],
+      "actor_role": "system",
+      "previous_hash": "d86fd06598b13da194ee3cf5183a99540a27bf14182cf5b08bae12fad7b9918f",
+      "created_at": "2026-12-22T05:55:55.618822",
+      "entry_hash": "90832c41d7cfeaa600f1db4ae3132d2eb882d8cefd7ce427fa9beebdc1738d43"
+    },
+    {
+      "sequence": 8,
+      "scope_key": "case-1e466d001e5b",
+      "phase": "case_completed",
+      "raw_snapshot_hash": "81651d75c00f3ce87ae605a08bf9f65d72198675e081500baced9d3b48979c79",
+      "canonical_hash": "c9683292acb1b536d42dbbd59b590eda751fa647f06403414d3f38435d4e9d25",
+      "versions": {
+        "rules": "1.0",
+        "mapping": "1.0",
+        "model": "deterministic",
+        "benchmark_seed": "20261221"
+      },
+      "action_trace": [
+        "finding:rev_mgmt_vs_gl:POWERCO_NORTH|2026-12-01|service:amount_mismatch:2026-12-01",
+        "finding:rev_gl_vs_invoice:POWERCO_NORTH|2026-12-01|service:amount_mismatch:2026-12-01",
+        "finding:rev_invoice_vs_contract:POWERCO_NORTH|2026-12-01|service:matched:2026-12-01",
+        "finding:rev_gl_vs_bank:POWERCO_NORTH|2026-12-01|service:amount_mismatch:2026-12-01",
+        "finding:rev_invoice_vs_contract:POWERCO_NORTH|2026-12-01|service:matched:2026-12-01"
+      ],
+      "actor_role": "system",
+      "previous_hash": "90832c41d7cfeaa600f1db4ae3132d2eb882d8cefd7ce427fa9beebdc1738d43",
+      "created_at": "2026-12-22T05:55:55.618822",
+      "entry_hash": "5f5983dae15fe2d2c751f8b2678f58f2a3cbc15baca1eb0171aa6f79931e853e"
+    },
+    {
+      "sequence": 9,
+      "scope_key": "case-becd14712433",
+      "phase": "case_completed",
+      "raw_snapshot_hash": "81651d75c00f3ce87ae605a08bf9f65d72198675e081500baced9d3b48979c79",
+      "canonical_hash": "de586361c4e5dfa06802306d9219626b6f29d57305259ca6ed1866ea693d3b86",
+      "versions": {
+        "rules": "1.0",
+        "mapping": "1.0",
+        "model": "deterministic",
+        "benchmark_seed": "20261221"
+      },
+      "action_trace": [
+        "finding:rev_mgmt_vs_gl:POWERCO_NORTH|2026-12-01|water:missing_source:2026-12-01",
+        "finding:rev_gl_vs_invoice:POWERCO_NORTH|2026-12-01|water:missing_source:2026-12-01",
+        "finding:rev_invoice_vs_contract:POWERCO_NORTH|2026-12-01|water:matched:2026-12-01",
+        "finding:rev_gl_vs_bank:POWERCO_NORTH|2026-12-01|water:missing_source:2026-12-01",
+        "finding:rev_invoice_vs_contract:POWERCO_NORTH|2026-12-01|water:matched:2026-12-01"
+      ],
+      "actor_role": "system",
+      "previous_hash": "5f5983dae15fe2d2c751f8b2678f58f2a3cbc15baca1eb0171aa6f79931e853e",
+      "created_at": "2026-12-22T05:55:55.618822",
+      "entry_hash": "00d3b8ab336370aafd3faf445c297d4c0342bab53f389e1c3ce985d8ec18f52d"
+    }
+  ]
+}
