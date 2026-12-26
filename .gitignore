@@ -16,3 +16,8 @@ __pycache__/
 !enterprise-finance-agent/workbench/*.example.json
 enterprise-finance-agent/artifacts/
 enterprise-finance-agent/.verification-data/
+enterprise-finance-agent/.langgraph_api/
+enterprise-finance-agent/.env
+enterprise-finance-agent/.env.*
+!enterprise-finance-agent/.env.example
+.verification-data/

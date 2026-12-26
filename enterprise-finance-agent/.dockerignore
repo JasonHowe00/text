@@ -1,0 +1,9 @@
+.git
+.verification-data/
+.langgraph_api/
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
